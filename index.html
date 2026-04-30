@@ -25,11 +25,6 @@
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
-  /* Schnellere Tap-Response auf Touch-Geräten */
-  button, select, input, textarea, a {
-    touch-action: manipulation;
-  }
-
   body {
     background: var(--bg);
     color: var(--text);
@@ -157,7 +152,7 @@
     padding: 8px 32px 8px 14px;
     border-radius: 8px;
     cursor: pointer;
-    appearance: none;
+    -webkit-appearance: none; appearance: none;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236b7089' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right 12px center;
@@ -444,10 +439,11 @@
   #admin-overlay {
     display: none;
     position: fixed;
-    inset: 0;
+    top:0;left:0;right:0;bottom:0;
     background: rgba(40, 58, 74, 0.88);
     z-index: 1000;
     overflow-y: auto;
+    -webkit-backdrop-filter: blur(4px);
     backdrop-filter: blur(4px);
   }
 
@@ -584,7 +580,7 @@
     text-transform: uppercase;
   }
 
-  .admin-header-btns { margin-left: auto; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .admin-header-btns { margin-left: auto; display: flex; gap: 10px; }
 
   .btn-admin-action {
     background: linear-gradient(135deg, var(--accent), var(--accent2));
@@ -777,12 +773,13 @@
   .modal-overlay {
     display: none;
     position: fixed;
-    inset: 0;
+    top:0;left:0;right:0;bottom:0;
     background: rgba(40,58,74,0.82);
     z-index: 2000;
     align-items: center;
     justify-content: center;
     padding: 20px;
+    -webkit-backdrop-filter: blur(3px);
     backdrop-filter: blur(3px);
   }
 
@@ -873,7 +870,7 @@
   .form-textarea { min-height: 80px; }
 
   .form-select {
-    appearance: none;
+    -webkit-appearance: none; appearance: none;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236b7089' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right 12px center;
@@ -990,12 +987,13 @@
   .confirm-overlay {
     display: none;
     position: fixed;
-    inset: 0;
+    top:0;left:0;right:0;bottom:0;
     background: rgba(40,58,74,0.72);
     z-index: 3000;
     align-items: center;
     justify-content: center;
     padding: 20px;
+    -webkit-backdrop-filter: blur(2px);
     backdrop-filter: blur(2px);
   }
 
@@ -1056,330 +1054,43 @@
 
   .empty-state .icon { font-size: 3rem; margin-bottom: 12px; }
 
-  /* ========== MOBILE OPTIMIERUNGEN ========== */
-
-  /* Tablets (≤ 768px) */
-  @media (max-width: 768px) {
-    header {
-      padding: 14px 16px 12px;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .header-text h1 { font-size: 1.5rem; letter-spacing: 2px; }
-    .header-text p { font-size: 0.68rem; }
-
-    .progress-bar-wrap { margin-left: auto; }
-    .progress-bar { width: 160px; }
-
-    main { padding: 20px 16px 50px; }
-
-    .question-card { padding: 24px 20px; border-radius: 12px; }
-
-    .nav-row { gap: 8px; }
-    .nav-btn { font-size: 1rem; padding: 9px 16px; }
-    .btn-check { font-size: 1rem; padding: 9px 20px; }
-
-    .stats-bar { gap: 14px; padding: 14px 18px; }
-
-    .result-details { gap: 24px; }
-
-    .admin-header { padding: 14px 16px; flex-wrap: wrap; gap: 10px; }
-    .admin-body { padding: 20px 16px 50px; }
-
-    .modal-card { max-height: 95vh; border-radius: 12px; }
-    .modal-header, .modal-body { padding-left: 20px; padding-right: 20px; }
-    .modal-footer { padding: 0 20px 20px; }
+  @media (max-width: 600px) {
+    header { flex-wrap: wrap; gap: 10px; padding: 16px 18px; }
+    .progress-bar-wrap { margin-left: 0; }
+    .progress-bar { width: 140px; }
+    main { padding: 24px 14px 50px; }
+    .question-card { padding: 22px 18px; }
+    .q-number { font-size: 2.4rem; }
+    .stats-bar { gap: 12px; flex-wrap: wrap; padding: 12px 16px; }
+    .admin-header { padding: 16px 18px; flex-wrap: wrap; }
+    .admin-body { padding: 20px 14px 50px; }
+    .q-list-item { flex-direction: column; }
+    .q-list-actions { flex-direction: row; }
+    .modal-body, .modal-header, .modal-footer { padding-left: 18px; padding-right: 18px; }
   }
 
-  /* Smartphones (≤ 480px) */
-  @media (max-width: 480px) {
-    /* --- Header --- */
-    header {
-      padding: 12px 14px 10px;
-      gap: 8px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-
-    .bbs-logo { height: 36px; }
-    .header-text h1 { font-size: 1.25rem; letter-spacing: 1.5px; }
-    .header-text p { display: none; } /* Untertitel auf kleinen Screens ausblenden */
-
-    .progress-bar-wrap {
-      margin-left: 0;
-      width: 100%;
-      flex-direction: row;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      order: 10; /* ans Ende der Header-Flex-Row */
-    }
-
-    .progress-bar { width: 100%; flex: 1; }
-    .progress-label { font-size: 0.65rem; white-space: nowrap; }
-
-    .btn-admin-header {
-      margin-left: auto;
-      font-size: 0.68rem;
-      padding: 5px 10px;
-    }
-
-    /* --- Filter-Bar --- */
-    .filter-bar {
-      gap: 8px;
-      margin-bottom: 20px;
-    }
-
-    .filter-bar label { font-size: 0.68rem; }
-
-    select {
-      font-size: 0.82rem;
-      padding: 9px 28px 9px 10px;
-    }
-
-    .btn-shuffle {
-      margin-left: 0;
-      width: 100%;
-      text-align: center;
-      font-size: 0.82rem;
-    }
-
-    /* --- Question Card --- */
-    main { padding: 16px 12px 64px; }
-
-    .question-card {
-      padding: 18px 14px;
-      border-radius: 12px;
-    }
-
-    .q-meta { gap: 8px; margin-bottom: 14px; }
-    .q-number { font-size: 2rem; }
-    .q-badge { font-size: 0.65rem; padding: 3px 8px; }
-
-    .q-text {
-      font-size: 0.95rem;
-      line-height: 1.65;
-      margin-bottom: 20px;
-    }
-
-    .options-grid { gap: 8px; margin-bottom: 20px; }
-
-    .option-btn {
-      padding: 13px 14px;
-      font-size: 0.88rem;
-      gap: 10px;
-      /* Größere Tap-Targets */
-      min-height: 48px;
-    }
-
-    .option-letter { font-size: 1rem; min-width: 18px; }
-
-    /* --- Navigation Row --- */
-    .nav-row {
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .nav-btn {
-      font-size: 0.95rem;
-      padding: 11px 14px;
-      flex: 1;
-      justify-content: center;
-      min-height: 48px;
-    }
-
-    .btn-check {
-      font-size: 0.95rem;
-      padding: 11px 18px;
-      min-height: 48px;
-      flex: 1;
-      margin-left: 0;
-      width: 100%;
-    }
-
-    /* --- Stats Bar --- */
-    .stats-bar {
-      gap: 8px;
-      padding: 12px 14px;
-      flex-wrap: wrap;
-    }
-
-    .stat-value { font-size: 1.4rem; }
-    .stat-label { font-size: 0.62rem; }
-
-    /* --- Results Screen --- */
-    #results-screen { padding: 40px 16px; }
-    .result-score-ring { width: 130px; height: 130px; }
-    .result-score-ring::before { width: 96px; height: 96px; }
-    .result-pct { font-size: 2.2rem; }
-    .result-title { font-size: 1.9rem; letter-spacing: 3px; }
-    .result-details { gap: 16px; flex-wrap: wrap; justify-content: center; }
-    .result-detail .val { font-size: 2rem; }
-    .btn-restart { font-size: 1rem; padding: 12px 28px; letter-spacing: 2px; }
-
-    /* --- Footer --- */
-    footer { padding: 12px 14px; flex-direction: column; align-items: flex-start; gap: 8px; }
-    .footer-logo { display: none; }
-
-    /* --- Admin Panel: Header --- */
-    .admin-header {
-      padding: 12px 14px;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .admin-title { font-size: 1.4rem; letter-spacing: 2px; }
-
-    .admin-header-btns {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      width: 100%;
-    }
-
-    /* --- Admin Panel: Body --- */
-    .admin-body { padding: 16px 12px 60px; }
-
-    .admin-stats {
-      gap: 8px;
-    }
-
-    .admin-stat-card {
-      padding: 12px 14px;
-      min-width: 100px;
-    }
-
-    .admin-stat-card .val { font-size: 1.7rem; }
-    .admin-stat-card .lbl { font-size: 0.62rem; }
-
-    /* --- Admin Filter Row --- */
-    .admin-filter-row { gap: 8px; }
-    .admin-search { font-size: 0.85rem; min-width: 0; }
-
-    /* --- Question List Items --- */
-    .q-list-item {
-      flex-direction: column;
-      padding: 14px 14px;
-      gap: 10px;
-    }
-
-    .q-list-num {
-      font-size: 1.3rem;
-      min-width: auto;
-    }
-
-    .q-list-actions {
-      flex-direction: row;
-      gap: 8px;
-      width: 100%;
-    }
-
-    .btn-edit, .btn-delete {
-      flex: 1;
-      text-align: center;
-      font-size: 0.82rem;
-      padding: 10px 12px;
-      min-height: 44px;
-    }
-
-    /* --- Modal --- */
-    .modal-overlay {
-      padding: 0;
-      align-items: flex-end; /* Sheet von unten auf Mobile */
-    }
-
-    .modal-card {
-      border-radius: 20px 20px 0 0;
-      max-height: 92vh;
-      width: 100%;
-      max-width: 100%;
-      animation: slideUp 0.25s ease;
-    }
-
-    @keyframes slideUp {
-      from { transform: translateY(40px); opacity: 0; }
-      to   { transform: translateY(0);    opacity: 1; }
-    }
-
-    .modal-header { padding: 20px 16px 16px; }
-    .modal-title  { font-size: 1.3rem; letter-spacing: 2px; }
-    .modal-body   { padding: 16px 16px 20px; }
-    .modal-footer { padding: 0 16px 24px; flex-direction: column; }
-
-    .btn-save, .btn-cancel {
-      width: 100%;
-      text-align: center;
-      min-height: 48px;
-      font-size: 1rem;
-    }
-
-    /* --- Opt Row in Edit Modal --- */
-    .opt-row { gap: 6px; flex-wrap: wrap; }
-
-    .opt-letter-badge {
-      min-width: 24px;
-      padding-top: 12px;
-      font-size: 1rem;
-    }
-
-    .opt-row .form-input { flex: 1; min-width: 0; }
-
-    .btn-correct-toggle {
-      width: 100%;
-      padding: 8px 12px;
-      min-height: 40px;
-      align-self: auto;
-      margin-top: 2px;
-    }
-
-    /* --- Confirm Dialog --- */
-    .confirm-card { padding: 24px 18px; }
-    .confirm-btns { flex-direction: column; gap: 8px; }
-    .btn-confirm-yes, .btn-confirm-no {
-      width: 100%;
-      min-height: 48px;
-      font-size: 1rem;
-    }
-
-    /* --- Import Modal Textarea --- */
-    #import-json-input { min-height: 140px; font-size: 0.82rem; }
-
-    /* --- Toast --- */
-    .toast {
-      bottom: 16px;
-      right: 12px;
-      left: 12px;
-      max-width: none;
-      text-align: center;
-      font-size: 0.85rem;
-    }
+  /* iOS touch fixes */
+  button, select, input, .option-btn, .nav-btn, .btn-check, .btn-shuffle, .btn-admin-header {
+    -webkit-tap-highlight-color: rgba(0,0,0,0.1);
+    touch-action: manipulation;
   }
+  body { min-height: -webkit-fill-available; }
+  html { height: -webkit-fill-available; }
 
-  /* Sehr kleine Geräte (≤ 360px) */
-  @media (max-width: 360px) {
-    .header-text h1 { font-size: 1.1rem; }
-    .q-text { font-size: 0.9rem; }
-    .option-btn { font-size: 0.85rem; padding: 11px 12px; }
-    .nav-btn { font-size: 0.88rem; padding: 10px 10px; }
-  }
-
-  /* Touch-Geräte: aktive Tap-Zustände verbessern */
-  @media (hover: none) and (pointer: coarse) {
-    .option-btn:active:not(:disabled) {
-      border-color: var(--accent);
-      background: rgba(232, 164, 0, 0.12);
-      transform: scale(0.99);
-    }
-
-    .nav-btn:active:not(:disabled) { opacity: 0.75; }
-    .btn-check:active:not(:disabled) { transform: scale(0.97); }
-    .btn-save:active { opacity: 0.85; }
-    .btn-edit:active, .btn-delete:active { opacity: 0.75; }
-  }
 </style>
 </head>
 <body>
+
+<noscript>
+  <div style="position:fixed;top:0;left:0;right:0;padding:20px;background:#c0392b;color:#fff;z-index:99999;font-family:sans-serif;font-size:16px;text-align:center;">
+    JavaScript ist deaktiviert! Dieses Quiz braucht JavaScript.<br>
+    <b>iOS:</b> Tippe auf Teilen-Symbol und dann auf In Safari oeffnen.
+  </div>
+</noscript>
+<div id="ios-debug" style="position:fixed;bottom:0;left:0;right:0;padding:8px 16px;background:#c0392b;color:#fff;z-index:99999;font-family:monospace;font-size:13px;text-align:center;">
+  Lade JavaScript...
+</div>
+
 
 <header>
   <img src="https://bbs-stadthagen.de/wp-content/uploads/2015/08/logo-white.png" alt="BBS Stadthagen Europaschule" class="bbs-logo" onerror="this.style.display='none';document.getElementById('fallback-icon').style.display='block'">
@@ -1389,7 +1100,7 @@
     <p>Gesellenprüfung Teil 1 · Lernfelder 1–6</p>
   </div>
   <div class="progress-bar-wrap">
-    <span class="progress-label" id="progress-label">0 / 211 bearbeitet</span>
+    <span class="progress-label" id="progress-label">0 / 331 bearbeitet</span>
     <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width: 0%;"></div></div>
   </div>
   <button class="btn-admin-header" id="btn-open-admin" title="Admin Panel öffnen">⚙ ADMIN</button>
@@ -1420,7 +1131,7 @@
       <div class="q-meta">
         <span class="q-number" id="q-number">001</span>
         <span class="q-badge" id="q-badge">LF 1 – Wartung &amp; Prüfung</span>
-        <span class="q-badge" id="q-badge2" style="margin-left: auto; color: var(--accent); border-color: var(--accent);">1 / 211</span>
+        <span class="q-badge" id="q-badge2" style="margin-left: auto; color: var(--accent); border-color: var(--accent);">1 / 331</span>
       </div>
       <p class="q-text" id="q-text">Ein Auszubildender soll an einer Schleifmaschine Bauteile entgraten. Welches Gebotszeichen nach DIN EN ISO 7010 muss an der Maschine zwingend angebracht sein, um den Schutz der Augen sicherzustellen?</p>
       <div class="options-grid" id="options-grid"><button class="option-btn"><span class="option-letter">A</span><span>Ein rotes Verbotszeichen mit durchgestrichenem Auge.</span></button><button class="option-btn"><span class="option-letter">B</span><span>Ein grünes Quadrat mit einem weißen Rettungszeichen.</span></button><button class="option-btn"><span class="option-letter">C</span><span>Ein gelbes Dreieck mit einer schwarzen Brille.</span></button><button class="option-btn"><span class="option-letter">D</span><span>Ein blauer Kreis mit weißem Piktogramm einer Schutzbrille.</span></button></div>
@@ -1522,8 +1233,8 @@
       </div>
       <!-- Stats -->
       <div class="admin-stats" id="admin-stats">
-    <div class="admin-stat-card"><div class="val">211</div><div class="lbl">Fragen gesamt</div></div>
-    <div class="admin-stat-card"><div class="val" style="color:var(--muted)">38</div><div class="lbl">LF 1</div></div><div class="admin-stat-card"><div class="val" style="color:var(--muted)">37</div><div class="lbl">LF 2</div></div><div class="admin-stat-card"><div class="val" style="color:var(--muted)">35</div><div class="lbl">LF 3</div></div><div class="admin-stat-card"><div class="val" style="color:var(--muted)">35</div><div class="lbl">LF 4</div></div><div class="admin-stat-card"><div class="val" style="color:var(--muted)">36</div><div class="lbl">LF 5</div></div><div class="admin-stat-card"><div class="val" style="color:var(--muted)">30</div><div class="lbl">LF 6</div></div>
+    <div class="admin-stat-card"><div class="val">331</div><div class="lbl">Fragen gesamt</div></div>
+    <div class="admin-stat-card"><div class="val" style="color:var(--muted)">58</div><div class="lbl">LF 1</div></div><div class="admin-stat-card"><div class="val" style="color:var(--muted)">57</div><div class="lbl">LF 2</div></div><div class="admin-stat-card"><div class="val" style="color:var(--muted)">55</div><div class="lbl">LF 3</div></div><div class="admin-stat-card"><div class="val" style="color:var(--muted)">55</div><div class="lbl">LF 4</div></div><div class="admin-stat-card"><div class="val" style="color:var(--muted)">56</div><div class="lbl">LF 5</div></div><div class="admin-stat-card"><div class="val" style="color:var(--muted)">50</div><div class="lbl">LF 6</div></div>
   </div>
 
       <!-- Filter row -->
@@ -4805,221 +4516,347 @@
 <div class="toast" id="toast">10 Fragen erfolgreich importiert!</div>
 
 <script>
+(function(){
+  var dbg = document.getElementById('ios-debug');
+  if(dbg){dbg.style.background='#e67e22';dbg.textContent='Quiz wird geladen...';}
+})();
+try {
+
 document.getElementById('copy-year').textContent = new Date().getFullYear();
 
 // ===================== DATA =====================
 let RAW_QUESTIONS = [
-  { lf: 1, text: "Ein Auszubildender soll an einer Schleifmaschine Bauteile entgraten. Welches Gebotszeichen nach DIN EN ISO 7010 muss an der Maschine zwingend angebracht sein, um den Schutz der Augen sicherzustellen?", opts: ["Ein gelbes Dreieck mit einer schwarzen Brille.", "Ein blauer Kreis mit weißem Piktogramm einer Schutzbrille.", "Ein rotes Verbotszeichen mit durchgestrichenem Auge.", "Ein grünes Quadrat mit einem weißen Rettungszeichen."], ans: 1 },
-  { lf: 1, text: "Wie ist ein Behälter zur Aufnahme von Altöl der Kategorie 1 (bekannte Herkunft) in der Werkstatt vorschriftsmäßig zu kennzeichnen?", opts: ["Lediglich durch die Aufschrift „Abfall\".", "Mit der entsprechenden Abfallschlüsselnummer und dem GHS-Symbol für Umweltgefahr.", "Nur durch eine grüne Farbmarkierung am Deckel.", "Mit einem Warnhinweis für „leicht entzündlich\" (GHS02) ohne weitere Angaben."], ans: 1 },
-  { lf: 1, text: "Worauf ist bei der Positionierung der Aufnahmeteller einer Zwei-Säulen-Hebebühne besonders zu achten, um Unfälle durch Kippen zu vermeiden?", opts: ["Die Teller müssen so weit wie möglich zur Fahrzeugmitte gedreht werden.", "Die Aufnahme muss an den vom Hersteller definierten Verstärkungspunkten am Unterbau erfolgen.", "Das Fahrzeug muss mit der Vorderachse exakt mittig zwischen den Säulen stehen.", "Die Gummiauflagen müssen mit Öl benetzt sein, um Verspannungen zu vermeiden."], ans: 1 },
-  { lf: 1, text: "Ein Behälter trägt das GHS-Piktogramm GHS05 (Ätzwirkung). Welche Schutzmaßnahme ist beim Umfüllen dieses Stoffes vorrangig zu ergreifen?", opts: ["Tragen von hitzebeständigen Handschuhen.", "Einsatz einer Schutzbrille und chemikalienbeständiger Handschuhe.", "Nur das Öffnen der Fenster zur Belüftung.", "Verwendung eines Atemschutzfilters für Partikel (FFP1)."], ans: 1 },
-  { lf: 1, text: "Bei der Prüfung des Motorkühlmittels mit einem Refraktometer: Welchen Wert lesen Sie ab, um die Frostschutzsicherheit zu bestimmen?", opts: ["Die Dichte in g/cm³.", "Die Grenztemperatur in °C, an der die Eisflockenbildung beginnt.", "Den Siedepunkt in Abhängigkeit zum Systemdruck.", "Die elektrische Leitfähigkeit des Glykols."], ans: 1 },
-  { lf: 1, text: "Beim Reinigen von Bremsbauteilen mit Druckluft entsteht Feinstaub. Welche PSA schützt den Mechatroniker effektiv vor Atemwegserkrankungen?", opts: ["Ein einfacher Mundschutz aus Papier.", "Eine Atemschutzmaske mit Partikelfilter der Klasse P2 oder P3.", "Eine Schweißer-Schutzmaske.", "Das Wegdrehen des Kopfes während des Ausblasens."], ans: 1 },
-  { lf: 1, text: "Welche Angabe auf dem Typenschild einer Scheren-Hebebühne ist für die Tragfähigkeit bei maximaler Ausladung entscheidend?", opts: ["Die Angabe der elektrischen Anschlussleistung in kVA.", "Die Nennlast (Payload) in Kilogramm (kg) unter Berücksichtigung der Lastverteilung.", "Das Eigengewicht der Bühne.", "Die maximale Hubhöhe in Millimetern."], ans: 1 },
-  { lf: 1, text: "Warum darf verbrauchte Bremsflüssigkeit nicht im Altölsammelbehälter entsorgt werden?", opts: ["Weil Bremsflüssigkeit die Schmierfähigkeit des Altöls verbessert.", "Aufgrund der unterschiedlichen Entsorgungswege; Bremsflüssigkeit ist als halogenfreier Sonderabfall separat zu erfassen.", "Weil Bremsflüssigkeit im Altöl zu einer Explosion führt.", "Da Bremsflüssigkeit im Gegensatz zu Motoröl biologisch abbaubar ist."], ans: 1 },
-  { lf: 1, text: "An einem Hybridfahrzeug entdecken Sie eine orangefarbene Leitung. Welche Gefahr wird durch diese Farbkennzeichnung signalisiert?", opts: ["Die Leitung führt Kraftstoff unter hohem Druck.", "Es handelt sich um eine Hochvoltleitung (HV), die unter lebensgefährlicher Spannung steht.", "Kennzeichnung für Leitungen der Klimaanlage (R1234yf).", "Markierung für die Rücklaufleitung der Servolenkung."], ans: 1 },
-  { lf: 1, text: "In welcher Richtung muss ein Innenraumfilter eingebaut werden, wenn auf dem Gehäuse ein „Air Flow\"-Pfeil abgebildet ist?", opts: ["Der Pfeil muss entgegen der Fahrtrichtung zeigen.", "Der Pfeil muss in die Strömungsrichtung des Gebläses zeigen.", "Die Richtung ist bei modernen Filtern unerheblich.", "Der Pfeil muss immer senkrecht nach oben zeigen."], ans: 1 },
-  { lf: 1, text: "Welcher Betriebsdruck ist für einen Schlagschrauber am Fließdruck-Manometer üblich?", opts: ["2,5 bar.", "6,3 bar.", "12,0 bar.", "25,0 bar."], ans: 1 },
-  { lf: 1, text: "Warum müssen bei Arbeiten unter einem angehobenen Fahrzeug zusätzliche Sicherungsmaßnahmen (z.B. Unterstellböcke) getroffen werden, wenn kein mechanischer Rastmechanismus vorhanden ist?", opts: ["Um die Hydraulikdichtungen zu schonen.", "Zum Schutz gegen unbeabsichtigtes Absinken bei Druckverlust im Hydrauliksystem.", "Damit das Fahrzeug nicht schwankt.", "Weil dies den Reifenluftdruck stabilisiert."], ans: 1 },
-  { lf: 1, text: "Welches Symbol weist in einem Lager für Betriebsstoffe auf eine erstickende Gefahr durch Stickstoffflaschen hin?", opts: ["Ein schwarzes Kreuz auf orangem Grund.", "Ein gelbes Warnsymbol mit Gasflaschen-Piktogramm (W029).", "Ein grünes Rettungszeichen.", "Ein weißes „H\" auf blauem Grund."], ans: 1 },
-  { lf: 1, text: "Wie oft muss eine persönliche Schutzausrüstung gegen Absturz (PSAgA) durch einen Sachkundigen geprüft werden?", opts: ["Vor jeder einzelnen Benutzung durch den Gesellen.", "Mindestens einmal jährlich nach DGUV-Vorschrift.", "Nur nach einem Sturzereignis.", "Alle 5 Jahre beim Kauf neuer Ausrüstung."], ans: 1 },
-  { lf: 1, text: "Wo darf ein Rangierwagenheber angesetzt werden?", opts: ["An jeder beliebigen Stelle des Bodenblechs.", "Nur an massiven Bauteilen wie Achskörpern oder herstellerspezifischen Aufnahmepunkten.", "Direkt unter der Ölwanne, um den Motor zu stützen.", "An der Reserveradmulde."], ans: 1 },
-  { lf: 1, text: "Welche Sicherheitsfarbe ist für Verbotszeichen nach DIN 4844-1 vorgeschrieben?", opts: ["Signalgrün.", "Signalgelb.", "Signalrot.", "Signalblau."], ans: 2 },
-  { lf: 1, text: "Wo findet ein Mechatroniker die exakten Füllmengen und Spezifikationen für das Motoröl eines Neufahrzeugs?", opts: ["In der Zulassungsbescheinigung Teil II.", "Im Betriebshandbuch oder den digitalen Service-Informationen des Herstellers.", "Auf der Reifenflanke.", "Auf dem Typenschild der Anhängerkupplung."], ans: 1 },
-  { lf: 1, text: "Warum ist das Rauchen in Batterieladeräumen streng untersagt?", opts: ["Wegen der Geruchsbelästigung durch Batteriesäure.", "Wegen der Entstehung von hochexplosivem Knallgas (Wasserstoff-Sauerstoff-Gemisch) beim Ladevorgang.", "Weil der Rauch die Batteriepole korrodieren lässt.", "Damit die Ladegeräte nicht verrußen."], ans: 1 },
-  { lf: 1, text: "Welche Aufgabe übernimmt die selbsttätige Verschlusseinrichtung eines Ölabscheiders?", opts: ["Sie misst den pH-Wert des Wassers.", "Sie verhindert das Austreten von Öl in die Kanalisation bei Erreichen der maximalen Speicherkapazität.", "Sie pumpt das Öl automatisch in das Sammelfass.", "Sie reinigt das Abwasser mit Hilfe von Bakterien."], ans: 1 },
-  { lf: 1, text: "In welchem Abschnitt eines Sicherheitsdatenblatts (SDB) findet der Mechatroniker Informationen über Erste-Hilfe-Maßnahmen nach Hautkontakt?", opts: ["Abschnitt 1: Bezeichnung des Stoffes.", "Abschnitt 4: Erste-Hilfe-Maßnahmen.", "Abschnitt 9: Physikalische und chemische Eigenschaften.", "Abschnitt 14: Angaben zum Transport."], ans: 1 },
-  { lf: 2, text: "Die Skalenhülse einer Bügelmessschraube zeigt die 17-mm-Markierung oben, die 0,5-mm-Markierung ist sichtbar, der Nonius steht auf dem 4. Teilstrich. Wie lautet das Messergebnis?", opts: ["17,04 mm.", "17,40 mm.", "17,54 mm.", "18,04 mm."], ans: 2 },
-  { lf: 2, text: "Bei einer Schraube der Festigkeitsklasse 10.9: Was sagt die Zahl „9\" über die mechanischen Eigenschaften aus?", opts: ["Die Zugfestigkeit beträgt 900 N/mm².", "Das Verhältnis von Streckgrenze zu Zugfestigkeit beträgt 90 % (Streckgrenze = 900 N/mm²).", "Die Schraube hat einen Durchmesser von 9 mm.", "Die Schraube kann 9-mal wiederverwendet werden."], ans: 1 },
-  { lf: 2, text: "Mit welcher Dichte müssen Sie bei einem Instrumententafelträger aus einer Magnesiumlegierung bei der Materialidentifikation rechnen?", opts: ["1,2 g/cm³.", "1,8 g/cm³.", "2,7 g/cm³.", "7,8 g/cm³."], ans: 1 },
-  { lf: 2, text: "Welches Wälzlager ist am besten geeignet, um die kombinierten Radial- und Axialkräfte einer Kegelradwelle in einem Differenzialgetriebe aufzunehmen?", opts: ["Einreihiges Rillenkugellager.", "Nadellager.", "Kegelrollenlager.", "Axial-Zylinderrollenlager."], ans: 2 },
-  { lf: 2, text: "Zur Prüfung des Zylinderverzugs verwenden Sie ein Haarlineal. Welches Messverfahren wenden Sie hier an?", opts: ["Das Differenzmessverfahren.", "Das Lichtspaltverfahren.", "Die direkte Längenmessung.", "Das Abtastverfahren mit dem Taster."], ans: 1 },
-  { lf: 2, text: "Welche Mindestzugfestigkeit besitzt eine Zylinderkopfschraube der Festigkeitsklasse 12.9?", opts: ["120 N/mm².", "1080 N/mm².", "1200 N/mm².", "12.000 N/mm²."], ans: 2 },
-  { lf: 2, text: "Bei einer Welle-Nabe-Verbindung muss die Passfeder fest in der Wellennut sitzen. Welcher Passungstyp liegt vor?", opts: ["Spielpassung.", "Übergangspassung.", "Übermaßpassung (Presspassung).", "Gleitpassung."], ans: 1 },
-  { lf: 2, text: "Warum wird bei der Reparatur von Karosserieblechen häufig verzinktes Stahlblech verwendet?", opts: ["Zur Reduzierung des Fahrzeuggewichts.", "Um durch die Opferanoden-Wirkung des Zinks einen kathodischen Korrosionsschutz zu erzielen.", "Damit das Blech beim Schweißen besser fließt.", "Um die elektrische Leitfähigkeit der Karosserie zu senken."], ans: 1 },
-  { lf: 2, text: "An einem Messschieber (0,05 mm Auflösung): Nullmarke zwischen 32 mm und 33 mm, 7. Teilstrich nach der „3\" deckungsgleich. Welcher Wert liegt vor?", opts: ["32,35 mm.", "32,70 mm.", "35,32 mm.", "33,35 mm."], ans: 0 },
-  { lf: 2, text: "Was macht ultrahochfeste Stähle (z. B. Borstahl) für die B-Säule so wichtig?", opts: ["Er ist besonders leicht zerspanbar.", "Er besitzt eine extrem hohe Zugfestigkeit bei geringer Blechdicke zur Insassensicherheit.", "Er lässt sich bei Raumtemperatur stark verformen.", "Er ist ohne Zusatzwerkstoff weichlötbar."], ans: 1 },
-  { lf: 2, text: "Ein Wälzlager wird als „Loslager\" eingebaut. Welche Aufgabe erfüllt diese Einbauart?", opts: ["Aufnahme der maximalen Axialkraft.", "Ausgleich von temperaturbedingten Längenänderungen der Welle.", "Reduzierung der Reibung auf Null.", "Fixierung der Welle in beide Richtungen."], ans: 1 },
-  { lf: 2, text: "Warum ist das exakte Einhalten des Anzugsdrehmoments bei Aluminiumfelgen kritischer als bei Stahlfelgen?", opts: ["Weil Aluminium eine höhere Dichte hat.", "Wegen der Gefahr der plastischen Verformung des Sitzes und der unterschiedlichen Wärmeausdehnung.", "Damit die Felge nicht am Bremssattel festrostet.", "Weil Aluminiumschrauben sich bei Kälte zusammenziehen."], ans: 1 },
-  { lf: 2, text: "Warum müssen Dehnschrauben nach dem Lösen grundsätzlich ersetzt werden?", opts: ["Weil sie durch das Alter spröde werden.", "Da sie bei der Erstmontage dauerhaft plastisch verformt wurden und ihre Spannkraft verlieren.", "Wegen der Korrosion am Gewinde.", "Damit der Werkstattumsatz steigt."], ans: 1 },
-  { lf: 2, text: "Was bedeutet das Kürzel „Si10\" in der Aluminiumlegierung AlSi10Mg?", opts: ["10 % Silberanteil.", "10 % Siliciumanteil zur Verbesserung der Gießeigenschaften.", "10 mm Schichtdicke.", "Sinterwerkstoff der Güte 10."], ans: 1 },
-  { lf: 2, text: "Eine Bohrung hat das Maß 30 H7. Welche Bedeutung hat der Großbuchstabe „H\"?", opts: ["Es handelt sich um eine Welle.", "Es ist die Lage des Toleranzfeldes für eine Einheitsbohrung (unteres Abmaß = 0).", "Die Bohrung muss gehärtet werden.", "Es handelt sich um eine Hochpräzisionspassung für Wälzlager."], ans: 1 },
-  { lf: 2, text: "Beim Fügen von CFK mit Aluminium: Welches Phänomen muss durch Isolationsschichten verhindert werden?", opts: ["UV-Beständigkeit.", "Elektrochemische Korrosion (Kontaktkorrosion), da CFK elektrisch leitfähig ist.", "Das Schmelzen des Aluminiums.", "Statische Aufladung während der Fahrt."], ans: 1 },
-  { lf: 2, text: "Zum Lösen einer festgerosteten Radschraube: Welches Werkzeug ist hierfür am sichersten und effektivsten?", opts: ["Ein klassischer Ring-Maul-Schlüssel.", "Ein Gelenkgriff (Power-Bar) mit Kraftsteckschlüssel-Einsatz.", "Ein verstellbarer Einmaulschlüssel (Engländer).", "Eine Wasserpumpenzange."], ans: 1 },
-  { lf: 2, text: "Welche Eigenschaft zeichnet TRIP-Stähle aus?", opts: ["Sie sind extrem weich und leicht zu biegen.", "Sie verfestigen sich bei Verformung durch Gefügeumwandlung (Austenit zu Martensit).", "Sie bestehen aus einer Aluminium-Magnesium-Mischung.", "Sie verlieren ihre Festigkeit bei Kontakt mit Öl."], ans: 1 },
-  { lf: 2, text: "Was kennzeichnet eine selbstsichernde Mutter mit Kunststoffring (Nyloc) nach der Montage?", opts: ["Sie kann beliebig oft wiederverwendet werden.", "Der Kunststoffring erzeugt eine Klemmkraft durch elastische Verformung am Bolzengewinde.", "Sie muss zusätzlich mit flüssiger Schraubensicherung verklebt werden.", "Sie darf nur handfest angezogen werden."], ans: 1 },
-  { lf: 2, text: "Beim Härten von Werkzeugstahl wird das Bauteil „abgeschreckt\". Welches Gefüge entsteht dabei primär?", opts: ["Perlit.", "Martensit.", "Ferrit.", "Graphit."], ans: 1 },
-  { lf: 3, text: "Beim Abblendlicht rechts wird über einer geschlossenen Steckverbindung ein Spannungsabfall von 2,5 V gemessen. Welche Schlussfolgerung ziehen Sie?", opts: ["Die Glühlampe hat eine zu hohe Leistung.", "Es liegt ein erhöhter Übergangswiderstand durch Korrosion an den Steckkontakten vor.", "Die Sicherung ist defekt.", "Die Bordspannung ist mit 12 V zu niedrig."], ans: 1 },
-  { lf: 3, text: "Welches Signalbild zeigt ein Oszilloskop bei einem Hall-Sensor (Raddrehzahl) bei drehendem Rad?", opts: ["Ein analoges Sinussignal mit variabler Amplitude.", "Ein digitales Rechtecksignal mit konstantem Spannungspegel (z. B. 0V / 5V).", "Eine konstante Gleichspannung von 12 V.", "Ein Sägezahnsignal."], ans: 1 },
-  { lf: 3, text: "Eine Zusatzheizung (R = 4 Ohm) ist an das 12V-Bordnetz angeschlossen. Welche elektrische Leistung nimmt das Bauteil auf?", opts: ["3 W.", "36 W.", "48 W.", "144 W."], ans: 1 },
-  { lf: 3, text: "Wie muss ein Amperemeter für die Ruhestrom-Messung geschaltet werden?", opts: ["Parallel zur Batterie zwischen Plus- und Minuspol.", "In Reihe in die Masseleitung (zwischen Minuspol und Polklemme).", "In Reihe zum Anlasser während des Startvorgangs.", "Parallel zu einer beliebigen Sicherung bei eingeschalteter Zündung."], ans: 1 },
-  { lf: 3, text: "Welche Spannung muss an Klemme 15 eines Steuergeräts gegen Masse anliegen, wenn die Zündung aktiv ist?", opts: ["0 V.", "5 V Festspannung.", "Batteriespannung (ca. 12,5 V bis 14,4 V).", "Wechselspannung (AC) vom Generator."], ans: 2 },
-  { lf: 3, text: "Zwei Widerstände (R1 = 10 Ω, R2 = 10 Ω) sind parallel geschaltet. Wie groß ist der Gesamtwiderstand?", opts: ["0,5 Ohm.", "5 Ohm.", "20 Ohm.", "100 Ohm."], ans: 1 },
-  { lf: 3, text: "Welchen Widerstandswert zeigt das Display eines Multimeters bei einer intakten Sicherung (Durchgangsprüfung)?", opts: ["0 Ohm (bzw. nahe 0 Ohm).", "1000 Ohm.", "OL (Overload / Unendlich).", "12 Ohm."], ans: 0 },
-  { lf: 3, text: "Wozu dient eine Zener-Diode in einem Kfz-Spannungsregler?", opts: ["Zur Gleichrichtung des gesamten Generatorstroms.", "Zur Begrenzung und Stabilisierung von Spannungen (Spannungsreferenz).", "Als Schmelzsicherung für hohe Ströme.", "Zur Speicherung elektrischer Energie."], ans: 1 },
-  { lf: 3, text: "Was ändert sich bei einem PWM-Signal, wenn die Förderleistung einer Kraftstoffpumpe erhöht werden soll?", opts: ["Die Frequenz des Signals wird verdoppelt.", "Die Amplitude steigt von 12 V auf 24 V.", "Das Tastverhältnis (Duty Cycle) erhöht sich.", "Das Signal wird zu einer reinen Gleichspannung."], ans: 2 },
-  { lf: 3, text: "Eine Leitung ist mit „1,5 mm²\" gekennzeichnet. Was beschreibt diese Angabe?", opts: ["Den Außendurchmesser inklusive Isolierung.", "Den Querschnitt des leitenden Kupfermaterials.", "Die maximale Stromstärke in Ampere.", "Die Länge der Leitung in Metern."], ans: 1 },
-  { lf: 3, text: "Welche Klemmenbezeichnung nach DIN 72552 steht für den „Eingang vom Pluspol der Batterie (Direkt)\"?", opts: ["Klemme 15.", "Klemme 30.", "Klemme 31.", "Klemme 50."], ans: 1 },
-  { lf: 3, text: "Die Signalspannung eines Sensors steigt proportional zum Druck. Um welche Signalart handelt es sich?", opts: ["Binärsignal.", "Digitalsignal.", "Analogsignal.", "Pulsweitenmoduliertes Signal."], ans: 2 },
-  { lf: 3, text: "In welcher Einheit wird die Kapazität eines Kondensators angegeben?", opts: ["Henry (H).", "Farad (F).", "Ohm (Ω).", "Watt (W)."], ans: 1 },
-  { lf: 3, text: "In einer Reihenschaltung von drei Glühlampen brennt die mittlere durch. Was passiert?", opts: ["Die anderen beiden Lampen leuchten heller.", "Nur die mittlere Lampe erlischt.", "Alle Lampen erlöschen, da der Stromkreis unterbrochen ist.", "Die Sicherung brennt sofort durch."], ans: 2 },
-  { lf: 3, text: "Ein Multimeter zeigt bei einer Widerstandsmessung „OL\" an. Was bedeutet dies?", opts: ["Die Leitung hat einen Kurzschluss nach Masse.", "Die Leitung hat eine Unterbrechung (unendlicher Widerstand).", "Der Widerstand beträgt genau 0 Ohm.", "Die Batterie des Multimeters ist leer."], ans: 1 },
-  { lf: 3, text: "Warum werden verdrillte Leitungen (Twisted Pair) für den CAN-Bus verwendet?", opts: ["Um Gewicht zu sparen.", "Zur Erhöhung der mechanischen Zugfestigkeit.", "Zur Verbesserung der elektromagnetischen Verträglichkeit (Unterdrückung von Störeinflüssen).", "Damit die Kabelfarben besser unterscheidbar sind."], ans: 2 },
-  { lf: 3, text: "Welches Bauteil schützt einen Halbleiter-Ausgang im Steuergerät vor Induktionsspannungsspitzen beim Abschalten einer Relaisspule?", opts: ["Ein Vorwiderstand.", "Eine Freilaufdiode.", "Ein Bimetall-Schalter.", "Ein Elektrolytkondensator."], ans: 1 },
-  { lf: 3, text: "Bei einem NTC-Temperatursensor gilt: Je höher die Temperatur, desto...", opts: ["höher wird der elektrische Widerstand.", "geringer wird der elektrische Widerstand.", "höher wird die erzeugte Spannung des Sensors.", "konstanter bleibt der Stromfluss."], ans: 1 },
-  { lf: 3, text: "Welche Farbe hat eine 10A-Flachstecksicherung üblicherweise im Kfz-Bereich?", opts: ["Beige.", "Rot.", "Blau.", "Gelb."], ans: 1 },
-  { lf: 3, text: "Wie verhält sich die Stromstärke in einer Parallelschaltung von zwei gleichen Verbrauchern im Vergleich zu einem einzelnen?", opts: ["Sie halbiert sich.", "Sie bleibt gleich.", "Sie verdoppelt sich (Iges = I1 + I2).", "Sie sinkt auf Null."], ans: 2 },
-  { lf: 4, text: "Bei der Scheinwerfereinstellung am SEG liegt die Hell-Dunkel-Grenze zu hoch. Welches Einstellmaß ist für einen Standard-Pkw (Anbauhöhe < 0,8 m) einzustellen?", opts: ["0 %.", "1,0 % bis 1,2 %.", "2,5 %.", "5,0 %."], ans: 1 },
-  { lf: 4, text: "Welcher Pin des 13-poligen Steckers ist nach ISO 11446 standardmäßig für die Masse der Stromkreise 1 bis 8 vorgesehen?", opts: ["Pin 1.", "Pin 3.", "Pin 9.", "Pin 13."], ans: 1 },
-  { lf: 4, text: "Welches physikalische Prinzip nutzt der Regensensor zur Erkennung von Tropfen auf der Scheibe?", opts: ["Ultraschall-Laufzeitmessung.", "Totalreflexion von Infrarotstrahlen (Lichtleiterprinzip).", "Kapazitätsänderung durch Feuchtigkeit.", "Induktive Erfassung von Wasserbewegungen."], ans: 1 },
-  { lf: 4, text: "Warum ist die Codierung eines Anhängersteuergeräts im CAN-Bus notwendig?", opts: ["Damit die Anhängerkupplung mechanisch verriegelt.", "Zur Deaktivierung der fahrzeugseitigen Einparkhilfe (PDC) und Anpassung der Blinküberwachung sowie des ESP (Gespannstabilisierung).", "Um die Geschwindigkeit auf 80 km/h zu begrenzen.", "Damit die Batterie im Anhänger schneller geladen wird."], ans: 1 },
-  { lf: 4, text: "Die Einparkhilfe (PDC) piept dauerhaft, ein Sensor hat dicke Lackschicht. Welche Sensorart ist betroffen?", opts: ["Radar-Sensor.", "Ultraschall-Wandler.", "Lidar-Sensor.", "Infrarot-Kamera."], ans: 1 },
-  { lf: 4, text: "Welches Symbol kennzeichnet die europäische Bauartgenehmigung von Leuchten (StVZO)?", opts: ["Ein „CE\"-Zeichen.", "Ein Kreis mit einem „E\" und einer Kennzahl des Landes (z. B. E1 für Deutschland).", "Ein „TÜV-geprüft\"-Siegel.", "Die Fahrzeug-Identifizierungsnummer."], ans: 1 },
-  { lf: 4, text: "Welches Bauteil fungiert bei einer elektrischen Leuchtweitenregulierung als Aktor?", opts: ["Der Potentiometer im Innenraum.", "Das Steuergerät für Karosserieelektronik.", "Der Stellmotor im Scheinwerfergehäuse.", "Der Achssensor an der Hinterachse."], ans: 2 },
-  { lf: 4, text: "Wie wird die korrekte Verriegelung einer abnehmbaren Anhängerkupplung üblicherweise angezeigt?", opts: ["Durch ein grünes Farbfeld am Handrad.", "Durch ein akustisches Signal aus dem Bordcomputer.", "Die Verriegelung muss mit einer Schraube gesichert werden.", "Es gibt keine optische Anzeige."], ans: 0 },
-  { lf: 4, text: "Warum ist bei Xenon-Scheinwerfern eine automatische Leuchtweitenregulierung und eine Scheinwerferreinigungsanlage gesetzlich vorgeschrieben?", opts: ["Damit die Lampen nicht überhitzen.", "Zur Vermeidung einer Blendung des Gegenverkehrs durch Streulicht oder falsches Beladungsniveau.", "Um den Stromverbrauch zu senken.", "Damit das Licht bläulicher wirkt."], ans: 1 },
-  { lf: 4, text: "Welche Schaltungsvorschrift muss beim Nachrüsten von Tagfahrleuchten (TFL) nach ECE-Regelung R48 erfüllt sein?", opts: ["TFL müssen zusammen mit dem Fernlicht leuchten.", "TFL müssen sich bei Aktivierung des Abblendlichts automatisch ausschalten oder abdimmen.", "TFL dürfen nur nachts leuchten.", "TFL müssen immer rot leuchten."], ans: 1 },
-  { lf: 4, text: "Was ist die Hauptaufgabe des Komfort-Steuergeräts in Bezug auf die Zentralverriegelung?", opts: ["Die Erhöhung der Motorleistung beim Verriegeln.", "Die Auswertung der Funksignale und die zeitgesteuerte Ansteuerung der Stellmotoren inklusive Quittierung.", "Die mechanische Sperre des Lenkrads.", "Die Überwachung des Reifendrucks."], ans: 1 },
-  { lf: 4, text: "Welcher Pin der 13-poligen Anhängersteckdose ist für Dauerplus (Klemme 30) vorgesehen?", opts: ["Pin 2.", "Pin 9.", "Pin 10 (Ladeleitung).", "Pin 13."], ans: 1 },
-  { lf: 4, text: "Welches elektrische Bauteil wird beim Verstellen des Wischintervalls über das Rändelrad am Lenkstockschalter verändert?", opts: ["Ein Kondensator.", "Ein veränderbarer Widerstand (Potentiometer).", "Eine Diode.", "Ein Transistor."], ans: 1 },
-  { lf: 4, text: "Welche Anforderung gilt für die Nebelschlussleuchte laut StVZO?", opts: ["Sie darf nur zusammen mit dem Fernlicht brennen.", "Sie muss eine gelbe Kontrollleuchte im Sichtfeld des Fahrers haben und darf nur bei Sichtweiten unter 50 m genutzt werden.", "Es müssen immer zwei Leuchten vorhanden sein.", "Sie muss blinken."], ans: 1 },
-  { lf: 4, text: "Was ist beim Lackieren von Ultraschallsensoren einer Einparkhilfe zu beachten?", opts: ["Sie dürfen nicht lackiert werden.", "Die Lackschicht darf die Membranschwingung nicht behindern (Herstellervorgaben zur Schichtdicke beachten).", "Es muss immer Metalliclack verwendet werden.", "Sie müssen nach dem Lackieren aufgeraut werden."], ans: 1 },
-  { lf: 4, text: "Die Spiegelheizung ist oft mit welcher anderen Funktion gekoppelt?", opts: ["Mit der Scheibenwaschanlage.", "Mit der Heckscheibenheizung.", "Mit dem Fernlicht.", "Mit der Innenraumbeleuchtung."], ans: 1 },
-  { lf: 4, text: "Wie hoch muss die Mindeststärke des Kugelkopfs einer Anhängerkupplung sein, bevor dieser wegen Verschleiß ausgesondert werden muss?", opts: ["45,0 mm.", "49,0 mm (Nennmaß 50,0 mm).", "50,5 mm.", "55,0 mm."], ans: 1 },
-  { lf: 4, text: "Was versteht man unter der „Coming-Home-Funktion\" eines Lichtsteuergeräts?", opts: ["Das Navigationssystem führt den Fahrer automatisch nach Hause.", "Die Scheinwerfer leuchten nach dem Verriegeln des Fahrzeugs für eine definierte Zeit nach.", "Die Hupe ertönt kurz vor Erreichen der Heimatadresse.", "Das Fahrzeug drosselt die Geschwindigkeit in Wohngebieten."], ans: 1 },
-  { lf: 4, text: "Welcher Sensor liefert die Information für die automatische Fahrlichtsteuerung (Tunnelerkennung)?", opts: ["Ein Ultraschallsensor im Stoßfänger.", "Ein Lichtsensor (Fotodiode) hinter der Windschutzscheibe.", "Ein GPS-Empfänger.", "Ein Temperatursensor im Motorraum."], ans: 1 },
-  { lf: 4, text: "Wofür ist Pin 12 der 13-poligen Anhängersteckdose laut Norm reserviert?", opts: ["Rückfahrleuchte.", "Anhängererkennung (Codierung, oft unbelegt oder Brücke nach Pin 3).", "Nebelschlussleuchte.", "Masse für Dauerplus."], ans: 1 },
-  { lf: 5, text: "Was passiert, wenn das Stoßspiel der Kolbenringe im Zylinder zu gering ist?", opts: ["Der Ölverbrauch sinkt stark.", "Die Ringe können bei Betriebstemperatur fressen oder brechen, da sie sich ausdehnen und an den Enden anstoßen.", "Die Verdichtung wird unendlich hoch.", "Der Motor dreht leichter hoch."], ans: 1 },
+{ lf: 1, text: "Ein Auszubildender soll an einer Schleifmaschine Bauteile entgraten. Welches Gebotszeichen nach DIN EN ISO 7010 muss an der Maschine zwingend angebracht sein, um den Schutz der Augen sicherzustellen?", opts: ["Ein blauer Kreis mit weißem Piktogramm einer Schutzbrille.", "Ein gelbes Warndreieck mit schwarzem Schutzbrillen-Symbol.", "Ein rotes Verbotszeichen mit durchgestrichenem Auge.", "Ein grünes Sicherheitszeichen mit weißem Augenpiktogramm."], ans: 0 },
+  { lf: 1, text: "Wie ist ein Behälter zur Aufnahme von Altöl der Kategorie 1 (bekannte Herkunft) in der Werkstatt vorschriftsmäßig zu kennzeichnen?", opts: ["Nur durch die Aufschrift Altoel und den Befüllungsmonat.", "Nur durch eine farbige Markierung am Deckel (Kategorie 1 = grün).", "Mit der Abfallschlüsselnummer und dem GHS-Symbol für Umweltgefahr.", "Mit dem Warnhinweis leicht entzündlich (GHS02) und dem Füllstand."], ans: 2 },
+  { lf: 1, text: "Worauf ist bei der Positionierung der Aufnahmeteller einer Zwei-Säulen-Hebebühne besonders zu achten, um Unfälle durch Kippen zu vermeiden?", opts: ["Die Gummiauflagen müssen trocken und ölfrei sein, damit sie haften.", "Die Aufnahme muss an den vom Hersteller definierten Verstärkungspunkten am Unterbau erfolgen.", "Die Teller müssen so weit wie möglich zur Fahrzeugmitte gedreht werden.", "Das Fahrzeug muss mit der Vorderachse exakt mittig zwischen den Säulen stehen."], ans: 1 },
+  { lf: 1, text: "Ein Behälter trägt das GHS-Piktogramm GHS05 (Ätzwirkung). Welche Schutzmaßnahme ist beim Umfüllen dieses Stoffes vorrangig zu ergreifen?", opts: ["Tragen von hitzebeständigen Lederhandschuhen und Schutzschürze.", "Nur das Öffnen der Hallentore zur natürlichen Belüftung.", "Verwendung eines Atemschutzfilters für Partikel der Klasse FFP1.", "Einsatz von Schutzbrille und chemikalienbeständigen Handschuhen."], ans: 3 },
+  { lf: 1, text: "Bei der Prüfung des Motorkühlmittels mit einem Refraktometer: Welchen Wert lesen Sie ab, um die Frostschutzsicherheit zu bestimmen?", opts: ["Den Siedepunkt des Glykols abhängig vom Systemdruck.", "Die elektrische Leitfähigkeit des Kühlmittels in µS/cm.", "Die Grenztemperatur in Grad C, bei der Eisflockenbildung beginnt.", "Die Dichte der Kühlflüssigkeit in g pro cm³."], ans: 2 },
+  { lf: 1, text: "Beim Reinigen von Bremsbauteilen mit Druckluft entsteht Feinstaub. Welche PSA schützt den Mechatroniker effektiv vor Atemwegserkrankungen?", opts: ["Eine Schweißer-Schutzmaske mit getöntem Sichtglas.", "Eine Atemschutzmaske mit Partikelfilter der Klasse P2 oder P3.", "Ein einfacher Mundschutz aus chirurgischem Vliesstoff.", "Eine Vollschutzmaske mit integriertem Atemschutz gegen Gase."], ans: 1 },
+  { lf: 1, text: "Welche Angabe auf dem Typenschild einer Scheren-Hebebühne ist für die Tragfähigkeit bei maximaler Ausladung entscheidend?", opts: ["Die Nennlast in Kilogramm unter Berücksichtigung der Lastverteilung.", "Die Angabe der elektrischen Anschlussleistung in kW.", "Die maximale Hubhöhe in Millimetern bei voller Belastung.", "Das Eigengewicht der Bühnenkonstruktion inklusive Hydraulikzylinder."], ans: 0 },
+  { lf: 1, text: "Warum darf verbrauchte Bremsflüssigkeit nicht im Altölsammelbehälter entsorgt werden?", opts: ["Weil Bremsflüssigkeit im Altöl zu chemischen Reaktionen führt.", "Da Bremsflüssigkeit im Gegensatz zu Motoröl biologisch abbaubar ist.", "Weil Bremsflüssigkeit die Viskosität des Altöls stark verändert.", "Aufgrund der unterschiedlichen Entsorgungswege – Bremsflüssigkeit ist als Sonderabfall separat zu erfassen."], ans: 3 },
+  { lf: 1, text: "An einem Hybridfahrzeug entdecken Sie eine orangefarbene Leitung. Welche Gefahr wird durch diese Farbkennzeichnung signalisiert?", opts: ["Kennzeichnung für Leitungen der Klimaanlage mit dem Kältemittel R1234yf.", "Es handelt sich um eine Hochvoltleitung, die unter lebensgefährlicher Spannung steht.", "Markierung für die Rücklaufleitung des hydraulischen Lenksystems.", "Die Leitung führt Kraftstoff unter Common-Rail-Hochdruck."], ans: 1 },
+  { lf: 1, text: "In welcher Richtung muss ein Innenraumfilter eingebaut werden, wenn auf dem Gehäuse ein „Air Flow\"-Pfeil abgebildet ist?", opts: ["Der Pfeil muss immer in Fahrtrichtung des Fahrzeugs zeigen.", "Der Pfeil muss entgegen der Fahrtrichtung zeigen.", "Die Einbaurichtung ist bei modernen Aktivkohlefiltern unerheblich.", "Der Pfeil muss in die Strömungsrichtung des Gebläses zeigen."], ans: 3 },
+  { lf: 1, text: "Welcher Betriebsdruck ist für einen Schlagschrauber am Fließdruck-Manometer üblich?", opts: ["2,5 bar (nur für Saugbohrmaschinen geeignet).", "12,0 bar (nur für Hochdruckschlagschrauber).", "6,3 bar.", "25,0 bar (industrieller Hochdruckanschluss)."], ans: 2 },
+  { lf: 1, text: "Warum müssen bei Arbeiten unter einem angehobenen Fahrzeug zusätzliche Sicherungsmaßnahmen (z.B. Unterstellböcke) getroffen werden, wenn kein mechanischer Rastmechanismus vorhanden ist?", opts: ["Damit das Fahrzeug beim Arbeiten nicht durch Windböen ins Schwanken gerät.", "Weil dies vorgeschrieben ist, um den Reifenluftdruck zu stabilisieren.", "Zum Schutz gegen unbeabsichtigtes Absinken bei Druckverlust im Hydrauliksystem.", "Um die Hydraulikdichtungen der Hebebühne dauerhaft zu schonen."], ans: 2 },
+  { lf: 1, text: "Welches Symbol weist in einem Lager für Betriebsstoffe auf eine erstickende Gefahr durch Stickstoffflaschen hin?", opts: ["Ein grünes Rettungszeichen mit weißem Pfeil (E007).", "Ein gelbes Warnsymbol mit Gasflaschen-Piktogramm (W029).", "Ein schwarzes Kreuz auf orangem Grund (GHS06 – akute Toxizität).", "Ein weißes H auf blauem Grund (Brandschutz-Hydranten-Kennzeichnung)."], ans: 1 },
+  { lf: 1, text: "Wie oft muss eine persönliche Schutzausrüstung gegen Absturz (PSAgA) durch einen Sachkundigen geprüft werden?", opts: ["Nur nach einem dokumentierten Sturzereignis oder sichtbaren Schäden.", "Alle 5 Jahre durch den Hersteller im Zuge der Wartungspflicht.", "Vor jeder einzelnen Benutzung durch den Tragenden selbst (Sichtprüfung).", "Mindestens einmal jährlich nach DGUV-Vorschrift durch einen Sachkundigen."], ans: 3 },
+  { lf: 1, text: "Wo darf ein Rangierwagenheber angesetzt werden?", opts: ["An jeder beliebigen Stelle des Unterboden-Blechs, sofern stabil.", "Direkt unter der Ölwanne, um den Motor beim Anheben zu stützen.", "Nur an massiven Bauteilen wie Achskörpern oder herstellerspezifischen Aufnahmepunkten.", "An der Reserveradmulde, da diese konstruktiv verstärkt ist."], ans: 2 },
+  { lf: 1, text: "Welche Sicherheitsfarbe ist für Verbotszeichen nach DIN 4844-1 vorgeschrieben?", opts: ["Signalgelb (RAL 1003).", "Signalgrün (RAL 6032).", "Signalrot (RAL 3001).", "Signalblau (RAL 5005)."], ans: 2 },
+  { lf: 1, text: "Wo findet ein Mechatroniker die exakten Füllmengen und Spezifikationen für das Motoröl eines Neufahrzeugs?", opts: ["In der Zulassungsbescheinigung Teil II (Fahrzeugbrief).", "Im Betriebshandbuch oder den digitalen Service-Informationen des Herstellers.", "Auf dem Typenschild der Anhängerkupplung im Motorraum.", "Auf der Reifenflanke neben der DOT-Nummer."], ans: 1 },
+  { lf: 1, text: "Warum ist das Rauchen in Batterieladeräumen streng untersagt?", opts: ["Wegen der Entstehung von hochexplosivem Knallgas (Wasserstoff-Sauerstoff-Gemisch) beim Ladevorgang.", "Wegen der Geruchsbelästigung durch aufsteigende Batteriesäuredämpfe.", "Damit die empfindlichen Elektronikkomponenten der Ladegeräte nicht durch Nikotin beschädigt werden.", "Weil der Rauch die Batteriepole oxidiert und die Klemmverbindung verschlechtert."], ans: 0 },
+  { lf: 1, text: "Welche Aufgabe übernimmt die selbsttätige Verschlusseinrichtung eines Ölabscheiders?", opts: ["Sie pumpt das abgeschiedene Öl automatisch in das Entsorgungsfass.", "Sie reinigt das Abwasser biologisch mit Hilfe von Bakterienkulturen.", "Sie misst kontinuierlich den pH-Wert des Abwassers.", "Sie verhindert das Austreten von Öl in die Kanalisation bei maximaler Speicherkapazität."], ans: 3 },
+  { lf: 1, text: "In welchem Abschnitt eines Sicherheitsdatenblatts (SDB) findet der Mechatroniker Informationen über Erste-Hilfe-Maßnahmen nach Hautkontakt?", opts: ["Abschnitt 1: Bezeichnung des Stoffs und des Unternehmens.", "Abschnitt 4: Erste-Hilfe-Maßnahmen.", "Abschnitt 9: Physikalische und chemische Eigenschaften.", "Abschnitt 14: Angaben zum Transport."], ans: 1 },
+  { lf: 2, text: "Die Skalenhülse einer Bügelmessschraube zeigt die 17-mm-Markierung oben, die 0,5-mm-Markierung ist sichtbar, der Nonius steht auf dem 4. Teilstrich. Wie lautet das Messergebnis?", opts: ["17,04 mm (Trommel auf 4, 0,5-mm-Marke nicht sichtbar).", "18,04 mm (Hülse auf 18, Nonius auf 4).", "17,40 mm (Nonius auf 40 – Teilstrich falsch abgelesen).", "17,54 mm."], ans: 3 },
+  { lf: 2, text: "Bei einer Schraube der Festigkeitsklasse 10.9: Was sagt die Zahl „9\" über die mechanischen Eigenschaften aus?", opts: ["Die Zugfestigkeit beträgt 900 N pro mm² (erste Zahl × 100).", "Die Schraube hat einen Gewindedurchmesser von 9 mm.", "Das Verhältnis von Streckgrenze zu Zugfestigkeit beträgt 90 % (Streckgrenze ca. 900 N/mm²).", "Die Schraube ist nach 9-maligem Lösen zu ersetzen."], ans: 2 },
+  { lf: 2, text: "Mit welcher Dichte müssen Sie bei einem Instrumententafelträger aus einer Magnesiumlegierung bei der Materialidentifikation rechnen?", opts: ["1,2 g/cm³ (entspricht faserverstärktem Kunststoff GFK).", "1,8 g/cm³.", "2,7 g/cm³ (entspricht Aluminiumlegierung).", "7,85 g/cm³ (entspricht Stahl)."], ans: 1 },
+  { lf: 2, text: "Welches Wälzlager ist am besten geeignet, um die kombinierten Radial- und Axialkräfte einer Kegelradwelle in einem Differenzialgetriebe aufzunehmen?", opts: ["Axial-Zylinderrollenlager (nimmt nur axiale Kräfte auf).", "Nadellager (geeignet für hohe Radialkräfte bei kleinem Bauraum).", "Kegelrollenlager.", "Einreihiges Rillenkugellager."], ans: 2 },
+  { lf: 2, text: "Zur Prüfung des Zylinderverzugs verwenden Sie ein Haarlineal. Welches Messverfahren wenden Sie hier an?", opts: ["Das Differenzmessverfahren mit zwei Messuhren.", "Das Lichtspaltverfahren.", "Die direkte Längenmessung mit dem Messschieber.", "Das Abtastverfahren mit mechanischem Taster und Schreiber."], ans: 1 },
+  { lf: 2, text: "Welche Mindestzugfestigkeit besitzt eine Zylinderkopfschraube der Festigkeitsklasse 12.9?", opts: ["1080 N/mm² (entspricht FK 10.8).", "12000 N/mm² (unrealistischer Wert für Stahl).", "120 N/mm² (entspricht Weichstahl).", "1200 N/mm²."], ans: 3 },
+  { lf: 2, text: "Bei einer Welle-Nabe-Verbindung muss die Passfeder fest in der Wellennut sitzen. Welcher Passungstyp liegt vor?", opts: ["Spielpassung (Passfeder kann axial verschoben werden).", "Uebergangspassung.", "Uebermaßpassung – Fügen nur mit Wärme oder Presse möglich.", "Gleitpassung (zwischen Spielpassung und Uebergangspassung)."], ans: 1 },
+  { lf: 2, text: "Warum wird bei der Reparatur von Karosserieblechen häufig verzinktes Stahlblech verwendet?", opts: ["Um die elektrische Leitfähigkeit der Karosserie zu senken.", "Damit das Blech beim Widerstandspunktschweißen besser fließt.", "Zur Reduzierung des Fahrzeuggewichts durch dünnere Blechstärken.", "Um durch die Opferanoden-Wirkung des Zinks kathodischen Korrosionsschutz zu erzielen."], ans: 3 },
+  { lf: 2, text: "An einem Messschieber (0,05 mm Auflösung): Nullmarke zwischen 32 mm und 33 mm, 7. Teilstrich nach der „3\" deckungsgleich. Welcher Wert liegt vor?", opts: ["32,35 mm.", "32,70 mm (7. Teilstrich x 0,10 mm).", "33,35 mm (Nullmarke fälschlich bei 33 mm abgelesen).", "35,32 mm (Stellen vertauscht)."], ans: 0 },
+  { lf: 2, text: "Was macht ultrahochfeste Stähle (z. B. Borstahl) für die B-Säule so wichtig?", opts: ["Er lässt sich bei Raumtemperatur problemlos kaltumformen.", "Er besitzt eine extrem hohe Zugfestigkeit bei geringer Blechdicke zur Insassensicherheit.", "Er ist ohne Zusatzwerkstoff weichlötbar und korrosionsbeständig.", "Er ist besonders leicht zerspanbar und einfach nachzubearbeiten."], ans: 1 },
+  { lf: 2, text: "Ein Wälzlager wird als „Loslager\" eingebaut. Welche Aufgabe erfüllt diese Einbauart?", opts: ["Aufnahme der maximalen Axialkraft in beide Richtungen.", "Fixierung der Welle in axialer und radialer Richtung.", "Ausgleich von temperaturbedingten Längenänderungen der Welle.", "Reduzierung der Reibung durch hydrostatische Schmierung."], ans: 2 },
+  { lf: 2, text: "Warum ist das exakte Einhalten des Anzugsdrehmoments bei Aluminiumfelgen kritischer als bei Stahlfelgen?", opts: ["Wegen des höheren Ausdehnungskoeffizienten und der Gefahr plastischer Verformung des Sitzes.", "Weil Aluminiumschrauben sich bei Kälte stärker zusammenziehen als Stahlschrauben.", "Weil Aluminium eine höhere Dichte als Stahl aufweist.", "Damit die Felge nicht am Bremssattelgehäuse festkorrodiert."], ans: 0 },
+  { lf: 2, text: "Warum müssen Dehnschrauben nach dem Lösen grundsätzlich ersetzt werden?", opts: ["Wegen fortschreitender Oxidation am Gewinde, die die Vorspannung reduziert.", "Damit der Werkstattumsatz durch regelmäßigen Schraubenverbrauch gesichert wird.", "Da sie beim ersten Anzug dauerhaft plastisch verformt wurden und ihre Vorspannkraft verlieren.", "Weil sie durch Materialermüdung spröde und bruchanfällig werden."], ans: 2 },
+  { lf: 2, text: "Was bedeutet das Kürzel „Si10\" in der Aluminiumlegierung AlSi10Mg?", opts: ["10 % Silberanteil zur Verbesserung der elektrischen Leitfähigkeit.", "10 mm nominale Schichtdicke der aufgetragenen Aluminiumlegierung.", "Sinterwerkstoff der Gütegruppe 10 nach DIN-Klassifikation.", "10 % Siliciumanteil zur Verbesserung der Gießeigenschaften."], ans: 3 },
+  { lf: 2, text: "Eine Bohrung hat das Maß 30 H7. Welche Bedeutung hat der Großbuchstabe „H\"?", opts: ["H steht für gehärtete Bohrfläche (oberflächenvergütet).", "Es ist die Lage des Toleranzfeldes für eine Einheitsbohrung (unteres Abmaß = 0).", "Es handelt sich um eine Hochpräzisionspassung speziell für Wälzlager.", "H bezeichnet eine Welle als Gegenstück zur Bohrung."], ans: 1 },
+  { lf: 2, text: "Beim Fügen von CFK mit Aluminium: Welches Phänomen muss durch Isolationsschichten verhindert werden?", opts: ["Das Aufschmelzen des Aluminiums im Bereich der CFK-Kontaktfläche.", "UV-bedingte Degradation der Epoxidharzbindung im Faserverbund.", "Elektrochemische Korrosion (Kontaktkorrosion), da CFK elektrisch leitfähig ist.", "Statische Aufladung durch Reibung zwischen CFK und Aluminiumstruktur."], ans: 2 },
+  { lf: 2, text: "Zum Lösen einer festgerosteten Radschraube: Welches Werkzeug ist hierfür am sichersten und effektivsten?", opts: ["Ein verstellbarer Einmaulschlüssel mit langer Griffverlängerung.", "Ein Gelenkgriff (Power-Bar) mit Kraftsteckschlüssel-Einsatz.", "Eine Wasserpumpenzange mit rutschfestem Kunststoffgriff.", "Ein klassischer Ring-Maul-Schlüssel mit kurzem Griff."], ans: 1 },
+  { lf: 2, text: "Welche Eigenschaft zeichnet TRIP-Stähle aus?", opts: ["Sie verlieren bei Kontakt mit Motoröl ihre mechanische Festigkeit.", "Sie bestehen aus einer Aluminium-Magnesium-Legierung mit geringer Dichte.", "Sie sind extrem weich, damit sie im Crashfall plastisch verformen können.", "Sie verfestigen sich bei Verformung durch Gefügeumwandlung (Austenit zu Martensit)."], ans: 3 },
+  { lf: 2, text: "Was kennzeichnet eine selbstsichernde Mutter mit Kunststoffring (Nyloc) nach der Montage?", opts: ["Sie muss zusätzlich mit einem Schraubensicherungslack verklebt werden.", "Der Kunststoffring erzeugt eine Klemmkraft durch elastische Verformung am Bolzengewinde.", "Sie kann beliebig oft gelöst und wieder angezogen werden ohne Funktionsverlust.", "Sie darf nur handfest angezogen werden, da der Ring beim Überdrehen bricht."], ans: 1 },
+  { lf: 2, text: "Beim Härten von Werkzeugstahl wird das Bauteil „abgeschreckt\". Welches Gefüge entsteht dabei primär?", opts: ["Perlit (entsteht bei langsamer Abkühlung im Ofen).", "Ferrit (weiches Gefüge bei sehr geringem Kohlenstoffgehalt).", "Martensit.", "Graphit (Ausscheidung bei Grauguss)."], ans: 2 },
+  { lf: 3, text: "Beim Abblendlicht rechts wird über einer geschlossenen Steckverbindung ein Spannungsabfall von 2,5 V gemessen. Welche Schlussfolgerung ziehen Sie?", opts: ["Es liegt ein erhöhter Übergangswiderstand durch Korrosion an den Steckkontakten vor.", "Die Bordspannung ist mit ca. 12 V für diese Glühlampe zu niedrig.", "Die verbaute Glühlampe hat eine zu hohe Leistungsaufnahme.", "Die Sicherung im Sicherungskasten weist einen Widerstandsanstieg auf."], ans: 0 },
+  { lf: 3, text: "Welches Signalbild zeigt ein Oszilloskop bei einem Hall-Sensor (Raddrehzahl) bei drehendem Rad?", opts: ["Ein analoges Sinussignal mit variabler Amplitude und Frequenz.", "Ein Sägezahnsignal mit linearem Anstieg und steilem Abfall.", "Eine konstante Gleichspannung von 12 V unabhängig von der Drehzahl.", "Ein digitales Rechtecksignal mit konstantem Spannungspegel (0V/5V)."], ans: 3 },
+  { lf: 3, text: "Eine Zusatzheizung (R = 4 Ohm) ist an das 12V-Bordnetz angeschlossen. Welche elektrische Leistung nimmt das Bauteil auf?", opts: ["3 W (P = U/R falsch angewandt).", "36 W.", "48 W (P = U x R falsch berechnet).", "144 W (P = U² x R statt U²/R)."], ans: 1 },
+  { lf: 3, text: "Wie muss ein Amperemeter für die Ruhestrom-Messung geschaltet werden?", opts: ["Parallel zur Batterie zwischen Plus- und Minuspol geschaltet.", "Parallel zu einer beliebigen Sicherung bei eingeschalteter Zündung.", "In Reihe in die Masseleitung (zwischen Minuspol und Polklemme).", "In Reihe zum Anlasser während des laufenden Startvorgangs."], ans: 2 },
+  { lf: 3, text: "Welche Spannung muss an Klemme 15 eines Steuergeräts gegen Masse anliegen, wenn die Zündung aktiv ist?", opts: ["5 V Festspannung vom internen Referenzregler des Steuergeräts.", "Batteriespannung (ca. 12,5 V bis 14,4 V).", "0 V (Klemme 15 ist immer spannungsfrei).", "Wechselspannung (AC) direkt vom Generatorregler."], ans: 1 },
+  { lf: 3, text: "Zwei Widerstände (R1 = 10 Ω, R2 = 10 Ω) sind parallel geschaltet. Wie groß ist der Gesamtwiderstand?", opts: ["5 Ohm.", "20 Ohm (Rges = R1 + R2 für Reihenschaltung).", "0,5 Ohm (Kehrwert falsch berechnet).", "100 Ohm (R1 x R2)."], ans: 0 },
+  { lf: 3, text: "Welchen Widerstandswert zeigt das Display eines Multimeters bei einer intakten Sicherung (Durchgangsprüfung)?", opts: ["0 Ohm (bzw. nahe 0 Ohm).", "OL – Overload (Sicherung wäre durchgebrannt).", "12 Ohm (Nennwiderstand der Sicherung bei 12 V).", "1000 Ohm (typischer Schutzwiderstand im Messkreis)."], ans: 0 },
+  { lf: 3, text: "Wozu dient eine Zener-Diode in einem Kfz-Spannungsregler?", opts: ["Als Schmelzsicherung für hohe Kurzschlussströme im Bordnetz.", "Zur Speicherung elektrischer Ladungsmengen bei Lastspitzen.", "Zur Gleichrichtung des gesamten Wechselstroms aus dem Generator.", "Zur Begrenzung und Stabilisierung von Spannungen (Spannungsreferenz)."], ans: 3 },
+  { lf: 3, text: "Was ändert sich bei einem PWM-Signal, wenn die Förderleistung einer Kraftstoffpumpe erhöht werden soll?", opts: ["Die Amplitude steigt proportional von 12 V auf bis zu 24 V.", "Die Frequenz des PWM-Signals wird verdoppelt.", "Das Tastverhältnis (Duty Cycle) erhöht sich.", "Das Signal wird zu einer reinen Gleichspannung ohne Pulsanteil."], ans: 2 },
+  { lf: 3, text: "Eine Leitung ist mit „1,5 mm²\" gekennzeichnet. Was beschreibt diese Angabe?", opts: ["Den maximalen Stromfluss in Ampere, den die Leitung dauerhaft trägt.", "Den Außendurchmesser der Leitung inklusive Isolierung.", "Den Querschnitt des leitenden Kupfermaterials.", "Die nominale Länge der Leitung in Metern."], ans: 2 },
+  { lf: 3, text: "Welche Klemmenbezeichnung nach DIN 72552 steht für den „Eingang vom Pluspol der Batterie (Direkt)\"?", opts: ["Klemme 15 (Zündungsplus nach Zündschloss).", "Klemme 30.", "Klemme 50 (Startersignal).", "Klemme 31 (Fahrzeugmasse)."], ans: 1 },
+  { lf: 3, text: "Die Signalspannung eines Sensors steigt proportional zum Druck. Um welche Signalart handelt es sich?", opts: ["Binärsignal (nur 0 oder 1, zwei Zustände).", "Pulsweitenmoduliertes Signal (digitales Rechtecksignal).", "Analogsignal.", "Digitalsignal (diskrete Spannungsstufen)."], ans: 2 },
+  { lf: 3, text: "In welcher Einheit wird die Kapazität eines Kondensators angegeben?", opts: ["Henry (H) – Einheit der Induktivität.", "Farad (F).", "Ohm (Ohm) – Einheit des Widerstands.", "Watt (W) – Einheit der Leistung."], ans: 1 },
+  { lf: 3, text: "In einer Reihenschaltung von drei Glühlampen brennt die mittlere durch. Was passiert?", opts: ["Nur die mittlere Lampe erlischt, die anderen leuchten heller.", "Die Sicherung brennt sofort durch, da der Strom ansteigt.", "Alle Lampen erlöschen, da der Stromkreis unterbrochen ist.", "Die anderen beiden Lampen leuchten heller wegen geringerem Gesamtwiderstand."], ans: 2 },
+  { lf: 3, text: "Ein Multimeter zeigt bei einer Widerstandsmessung „OL\" an. Was bedeutet dies?", opts: ["Die Batterie des Messgeräts ist leer und muss ersetzt werden.", "Die Leitung hat eine Unterbrechung (unendlicher Widerstand).", "Die Leitung hat einen Kurzschluss nach Masse (0 Ohm).", "Der Messwiderstand beträgt genau 0 Ohm (Durchgang)."], ans: 1 },
+  { lf: 3, text: "Warum werden verdrillte Leitungen (Twisted Pair) für den CAN-Bus verwendet?", opts: ["Zur Erhöhung der mechanischen Zugfestigkeit des Leitungsstrangs.", "Damit die Kabelfarben bei der Verlegung besser unterscheidbar sind.", "Zur Verbesserung der elektromagnetischen Verträglichkeit (Unterdrückung von Störeinflüssen).", "Um das Kabelgewicht des Leitungsstrangs um ca. 15 % zu reduzieren."], ans: 2 },
+  { lf: 3, text: "Welches Bauteil schützt einen Halbleiter-Ausgang im Steuergerät vor Induktionsspannungsspitzen beim Abschalten einer Relaisspule?", opts: ["Ein Bimetall-Schalter, der bei Überhitzung die Spule abschaltet.", "Eine Freilaufdiode.", "Ein Elektrolytkondensator, der Induktionsspannungen absorbiert.", "Ein Vorwiderstand zur Strombegrenzung in der Spule."], ans: 1 },
+  { lf: 3, text: "Bei einem NTC-Temperatursensor gilt: Je höher die Temperatur, desto...", opts: ["höher wird der elektrische Widerstand (positiver Temperaturkoeffizient).", "konstanter bleibt der Stromfluss durch interne Regelung.", "geringer wird der elektrische Widerstand.", "höher wird die ausgegebene Referenzspannung des Sensors."], ans: 2 },
+  { lf: 3, text: "Welche Farbe hat eine 10A-Flachstecksicherung üblicherweise im Kfz-Bereich?", opts: ["Beige (entspricht 5 A nach JASO-Norm).", "Gelb (entspricht 20 A nach ISO-Norm).", "Blau (entspricht 15 A nach ISO-Norm).", "Rot."], ans: 3 },
+  { lf: 3, text: "Wie verhält sich die Stromstärke in einer Parallelschaltung von zwei gleichen Verbrauchern im Vergleich zu einem einzelnen?", opts: ["Sie bleibt gleich (Iges = I1 = I2).", "Sie halbiert sich (Iges = I1 / 2).", "Sie verdoppelt sich (Iges = I1 + I2).", "Sie sinkt auf Null, da sich die Ströme aufheben."], ans: 2 },
+  { lf: 4, text: "Bei der Scheinwerfereinstellung am SEG liegt die Hell-Dunkel-Grenze zu hoch. Welches Einstellmaß ist für einen Standard-Pkw (Anbauhöhe < 0,8 m) einzustellen?", opts: ["1,0 % bis 1,2 %.", "0 % (keine Absenkung erforderlich).", "2,5 % (nur für Fahrzeuge mit Anbauhöhe über 1,2 m).", "5,0 % (nur für Nutzfahrzeuge mit Fernlichtbetrieb)."], ans: 0 },
+  { lf: 4, text: "Welcher Pin des 13-poligen Steckers ist nach ISO 11446 standardmäßig für die Masse der Stromkreise 1 bis 8 vorgesehen?", opts: ["Pin 1 (Blinklicht links).", "Pin 3.", "Pin 9 (Dauerplus Kl. 30).", "Pin 13 (Rückfahrleuchte)."], ans: 1 },
+  { lf: 4, text: "Welches physikalische Prinzip nutzt der Regensensor zur Erkennung von Tropfen auf der Scheibe?", opts: ["Kapazitätsänderung zwischen zwei Elektroden durch Feuchtigkeitsfilm.", "Totalreflexion von Infrarotstrahlen (Lichtleiterprinzip).", "Induktive Erfassung von Wassertropfenbewegungen auf der Scheibe.", "Ultraschall-Laufzeitmessung der Schallreflexion an Wassertropfen."], ans: 1 },
+  { lf: 4, text: "Warum ist die Codierung eines Anhängersteuergeräts im CAN-Bus notwendig?", opts: ["Damit die Batterie im Anhänger über die Dauerplus-Leitung schneller geladen wird.", "Um die Fahrzeuggeschwindigkeit bei Anhängerbetrieb auf 80 km/h zu begrenzen.", "Damit die fahrzeugseitige Anhängerkupplung nach Abkuppeln mechanisch verriegelt.", "Zur Deaktivierung der Einparkhilfe (PDC) und Anpassung der Blinküberwachung sowie des ESP."], ans: 3 },
+  { lf: 4, text: "Die Einparkhilfe (PDC) piept dauerhaft, ein Sensor hat dicke Lackschicht. Welche Sensorart ist betroffen?", opts: ["Radar-Sensor (arbeitet mit elektromagnetischen Wellen, kaum lackempfindlich).", "Infrarot-Kamera (optischer Sensor, durch Lack unbeeinflusst).", "Ultraschall-Wandler.", "Lidar-Sensor (arbeitet mit Laserimpulsen, kaum lackempfindlich)."], ans: 2 },
+  { lf: 4, text: "Welches Symbol kennzeichnet die europäische Bauartgenehmigung von Leuchten (StVZO)?", opts: ["Ein TÜV-geprüft-Siegel mit zweistelliger Prüfnummer.", "Ein Kreis mit einem E und einer Kennzahl des Landes (z. B. E1 für Deutschland).", "Ein CE-Zeichen ohne Herstellerangabe.", "Die Fahrzeug-Identifizierungsnummer (FIN) des Herstellers."], ans: 1 },
+  { lf: 4, text: "Welches Bauteil fungiert bei einer elektrischen Leuchtweitenregulierung als Aktor?", opts: ["Der Achssensor an der Hinterachse (liefert das Signal).", "Das Karosserie-Steuergerät (BCM) (verarbeitet das Signal).", "Der Stellmotor im Scheinwerfergehäuse.", "Der Potentiometer im Innenraum (dient als Sollwertgeber)."], ans: 2 },
+  { lf: 4, text: "Wie wird die korrekte Verriegelung einer abnehmbaren Anhängerkupplung üblicherweise angezeigt?", opts: ["Durch ein grünes Farbfeld am Handrad.", "Durch ein akustisches Signal aus dem Fahrzeug-Bordcomputer.", "Durch eine Warnleuchte im Kombi-Instrument des Fahrzeugs.", "Die Verriegelung erfolgt ausschließlich durch Schrauben ohne optische Anzeige."], ans: 0 },
+  { lf: 4, text: "Warum ist bei Xenon-Scheinwerfern eine automatische Leuchtweitenregulierung und eine Scheinwerferreinigungsanlage gesetzlich vorgeschrieben?", opts: ["Um den Stromverbrauch der Hochdruckgasentladungslampe zu begrenzen.", "Zur Vermeidung einer Blendung des Gegenverkehrs durch falsches Beladungsniveau.", "Damit die blaue Lichtfarbe nicht als Polizeilicht fehlgedeutet wird.", "Damit die Lampen nicht durch Überhitzung bei Dauerbetrieb ausfallen."], ans: 1 },
+  { lf: 4, text: "Welche Schaltungsvorschrift muss beim Nachrüsten von Tagfahrleuchten (TFL) nach ECE-Regelung R48 erfüllt sein?", opts: ["TFL müssen sich bei Aktivierung des Abblendlichts automatisch ausschalten oder abdimmen.", "TFL dürfen nur bei Nacht und in Tunneln leuchten.", "TFL müssen zusammen mit dem Fernlicht aktiviert werden.", "TFL müssen immer in weißem oder orangefarbenen Licht leuchten."], ans: 0 },
+  { lf: 4, text: "Was ist die Hauptaufgabe des Komfort-Steuergeräts in Bezug auf die Zentralverriegelung?", opts: ["Die mechanische Lenkradsperre wird durch das SG zeitgesteuert aktiviert.", "Die Auswertung der Funksignale und zeitgesteuerte Ansteuerung der Stellmotoren inklusive Quittierung.", "Die Überwachung des Reifendrucks aller vier Räder über Funksensoren.", "Die Erhöhung der Motorleistung während des Verriegelungsvorgangs."], ans: 1 },
+  { lf: 4, text: "Welcher Pin der 13-poligen Anhängersteckdose ist für Dauerplus (Klemme 30) vorgesehen?", opts: ["Pin 13 (Rückfahrleuchte).", "Pin 10 (zusätzliche Versorgungsleitung).", "Pin 2 (Blinklicht rechts).", "Pin 9."], ans: 3 },
+  { lf: 4, text: "Welches elektrische Bauteil wird beim Verstellen des Wischintervalls über das Rändelrad am Lenkstockschalter verändert?", opts: ["Ein Transistor, der das Takt-Signal des Steuergeräts variiert.", "Ein Kondensator, der die Zeitkonstante des Wisch-Intervalls vorgibt.", "Ein veränderbarer Widerstand (Potentiometer).", "Eine Diode, die die Stromrichtung im Wischermotorkreis umkehrt."], ans: 2 },
+  { lf: 4, text: "Welche Anforderung gilt für die Nebelschlussleuchte laut StVZO?", opts: ["Sie muss blinken und darf nicht dauerhaft leuchten.", "Es müssen immer zwei Leuchten (symmetrisch) vorhanden sein.", "Sie muss eine gelbe Kontrollleuchte haben und darf nur bei Sichtweiten unter 50 m genutzt werden.", "Sie darf nur zusammen mit dem Fernlicht aktiviert werden."], ans: 2 },
+  { lf: 4, text: "Was ist beim Lackieren von Ultraschallsensoren einer Einparkhilfe zu beachten?", opts: ["Es muss immer Metalliclack mit metallischem Anteil verwendet werden.", "Die Lackschicht darf die Membranschwingung nicht behindern (Schichtdicke nach Herstellervorgabe).", "Die Sensoren dürfen grundsätzlich nicht lackiert werden.", "Die Sensoren müssen nach dem Lackieren mit feinem Schmirgelpapier aufgeraut werden."], ans: 1 },
+  { lf: 4, text: "Die Spiegelheizung ist oft mit welcher anderen Funktion gekoppelt?", opts: ["Mit der Scheibenwaschanlage zur gleichzeitigen Reinigung.", "Mit der Innenraumbeleuchtung beim Türöffnen.", "Mit der Heckscheibenheizung.", "Mit dem Fernlicht zur Sichtverbesserung bei Nacht."], ans: 2 },
+  { lf: 4, text: "Wie hoch muss die Mindeststärke des Kugelkopfs einer Anhängerkupplung sein, bevor dieser wegen Verschleiß ausgesondert werden muss?", opts: ["50,5 mm (Nennmaß, Neuteile müssen größer sein).", "45,0 mm (zulässiger Mindestdurchmesser laut Zulassung).", "49,0 mm (Nennmaß 50,0 mm, Verschleißgrenze 49,0 mm).", "55,0 mm (Schweizer Norm für schwere Anhänger)."], ans: 2 },
+  { lf: 4, text: "Was versteht man unter der „Coming-Home-Funktion\" eines Lichtsteuergeräts?", opts: ["Das Navigationssystem führt den Fahrer automatisch zur gespeicherten Heimatadresse.", "Die Scheinwerfer leuchten nach dem Verriegeln für eine definierte Zeit nach.", "Die Hupe ertönt kurz vor Erreichen des gespeicherten Heimatstandorts.", "Das Fahrzeug drosselt automatisch die Geschwindigkeit bei Einfahrt ins Wohngebiet."], ans: 1 },
+  { lf: 4, text: "Welcher Sensor liefert die Information für die automatische Fahrlichtsteuerung (Tunnelerkennung)?", opts: ["Ein Ultraschallsensor im vorderen Stoßfänger.", "Ein GPS-Empfänger mit Kartendaten für bekannte Tunnelstrecken.", "Ein Lichtsensor (Fotodiode) hinter der Windschutzscheibe.", "Ein Temperatursensor im Motorraum zur Erkennung von Abschirmung."], ans: 2 },
+  { lf: 4, text: "Wofür ist Pin 12 der 13-poligen Anhängersteckdose laut Norm reserviert?", opts: ["Nebelschlussleuchte (in einigen älteren Normen).", "Anhängererkennung (Codierung, oft unbelegt oder Brücke nach Pin 3).", "Masse für die Dauerplus-Versorgung (Rückleitung).", "Rückfahrleuchte (nach ISO 11446 nicht standardisiert)."], ans: 1 },
+  { lf: 5, text: "Was passiert, wenn das Stoßspiel der Kolbenringe im Zylinder zu gering ist?", opts: ["Der Ölverbrauch sinkt stark, da die Ringe dichter am Kolben anliegen.", "Der Motor dreht bei niedrigen Drehzahlen deutlich leichter hoch.", "Die Verdichtung steigt theoretisch auf sehr hohe Werte an.", "Die Ringe können bei Betriebstemperatur fressen oder brechen, da sie sich ausdehnen und anstoßen."], ans: 3 },
   { lf: 5, text: "Welches Bauteil stellt die Verbindung zwischen Kurbelwelle und Nockenwelle her und muss exakt positioniert sein?", opts: ["Die Pleuelstange.", "Der Zahnriemen oder die Steuerkette.", "Der Keilrippenriemen.", "Die Ölpumpenkette."], ans: 1 },
-  { lf: 5, text: "Bei einer Druckverlustprüfung wird Blasenbildung im Kühlmittel-Ausgleichsbehälter beobachtet. Welcher Defekt liegt vor?", opts: ["Die Einlassventile sind undicht.", "Die Kolbenringe sind verschlissen.", "Die Zylinderkopfdichtung ist zum Kühlmittelkanal hin defekt oder der Zylinderkopf hat einen Riss.", "Der Auspuffkrümmer ist lose."], ans: 2 },
-  { lf: 5, text: "Ein Kunde klagt über blauen Abgasrauch direkt nach dem Kaltstart. Welches Bauteil ist oft für das Eindringen von Öl in den Brennraum verantwortlich?", opts: ["Die Zündkerze.", "Die Ventilschaftabdichtung.", "Der Nockenwellenlagersatz.", "Der Hydrostößel."], ans: 1 },
-  { lf: 5, text: "Welchen Vorteil bietet ein Kennfeldthermostat gegenüber einem rein wachsbasierten Thermostat?", opts: ["Es ist billiger in der Herstellung.", "Es ermöglicht eine bedarfsgerechte Anhebung der Kühlmitteltemperatur im Teillastbereich zur Reibungsminimierung.", "Es verhindert das Einfrieren des Kühlers.", "Es misst den Reifendruck."], ans: 1 },
+  { lf: 5, text: "Bei einer Druckverlustprüfung wird Blasenbildung im Kühlmittel-Ausgleichsbehälter beobachtet. Welcher Defekt liegt vor?", opts: ["Die Einlassventile sind undicht.", "Die Kolbenringe sind verschlissen.", "Der Auspuffkrümmer ist lose.", "Die Zylinderkopfdichtung ist zum Kühlmittelkanal hin defekt oder der Zylinderkopf hat einen Riss."], ans: 3 },
+  { lf: 5, text: "Ein Kunde klagt über blauen Abgasrauch direkt nach dem Kaltstart. Welches Bauteil ist oft für das Eindringen von Öl in den Brennraum verantwortlich?", opts: ["Die defekte Ventilschaftabdichtung lässt Öl beim Stehen in den Brennraum laufen.", "Der verschlissene Nockenwellenlagersatz führt zum Ölverlust.", "Die defekte Zündkerze verbrennt das Motoröl im Brennraum.", "Der verschlissene Hydrostößel schlägt Öl in den Verbrennungsraum."], ans: 0 },
+  { lf: 5, text: "Welchen Vorteil bietet ein Kennfeldthermostat gegenüber einem rein wachsbasierten Thermostat?", opts: ["Es verhindert das Einfrieren des Kühlers bei Minustemperaturen.", "Es ermöglicht bedarfsgerechte Temperaturanhebung im Teillastbereich zur Reibungsminimierung.", "Es ist günstiger in der Herstellung als ein Wachsthermostat.", "Es dient gleichzeitig als Sensor zur Reifendrucküberwachung."], ans: 1 },
   { lf: 5, text: "Wohin werden Blow-by-Gase aus dem Kurbelgehäuse aus Umweltschutzgründen geleitet?", opts: ["Direkt ins Freie unter das Fahrzeug.", "In den Ansaugtrakt hinter den Luftfilter zur erneuten Verbrennung.", "In den Getriebekasten zur Schmierung.", "In den Kraftstofftank zur Druckbeaufschlagung."], ans: 1 },
-  { lf: 5, text: "Welches Bauteil des Kurbeltriebs nimmt die axialen Kräfte auf, die z. B. beim Betätigen der Kupplung entstehen?", opts: ["Das Pleuellager.", "Das Führungslager (Anlaufscheiben) an einem der Kurbelwellenhauptlager.", "Der Kolbenbolzen.", "Das Schwungradgehäuse."], ans: 1 },
-  { lf: 5, text: "Warum weisen moderne Mehrbereichs-Motoröle VI-Verbesserer auf?", opts: ["Um das Öl dunkler zu machen.", "Damit die Viskosität bei hohen Temperaturen weniger stark abnimmt (Stabilisierung des Schmierfilms).", "Um den Gefrierpunkt auf über 0 °C anzuheben.", "Zur Reinigung des Auspuffs."], ans: 1 },
-  { lf: 5, text: "Welches Bauteil im Dieselmotor sorgt primär für die Selbstzündung des Kraftstoffs?", opts: ["Die Glühkerze (nur beim Start).", "Die durch die hohe Verdichtung erhitzte Luft im Brennraum.", "Der elektrische Zündfunke.", "Der Turbolader durch hohen Druck."], ans: 1 },
-  { lf: 5, text: "Was ist die Hauptaufgabe des Ölfilters im Schmierkreislauf?", opts: ["Kühlung des Motoröls.", "Ausfiltern von Abrieb, Verbrennungsrückständen und Rußpartikeln aus dem Ölstrom.", "Messung des Öldrucks.", "Umwandlung von chemischen Schadstoffen."], ans: 1 },
-  { lf: 5, text: "Was ist die Folge, wenn kein Ventilspiel vorhanden ist (nach der Ventilspielprüfung)?", opts: ["Die Ventile schließen bei betriebswarmem Motor nicht mehr vollständig, was zu verbrannten Ventilsitzen und Leistungsverlust führt.", "Der Motor wird extrem leise.", "Die Nockenwelle dreht schneller.", "Der Kraftstoffverbrauch sinkt."], ans: 0 },
+  { lf: 5, text: "Welches Bauteil des Kurbeltriebs nimmt die axialen Kräfte auf, die z. B. beim Betätigen der Kupplung entstehen?", opts: ["Das Schwungradgehäuse.", "Das Führungslager (Anlaufscheiben) an einem der Kurbelwellenhauptlager.", "Das Pleuellager (nimmt nur radiale Kräfte auf).", "Der Kolbenbolzen (überträgt Kraft vom Kolben auf die Pleuelstange)."], ans: 1 },
+  { lf: 5, text: "Warum weisen moderne Mehrbereichs-Motoröle VI-Verbesserer auf?", opts: ["Um das Öl dunkler einzufärben und die Ölwechselintervalle optisch erkennbar zu machen.", "Zur chemischen Reinigung von Ölkohle und Schlammablagerungen im Motor.", "Um den Gefrierpunkt auf über 0 Grad C anzuheben und Schäden im Winterbetrieb zu vermeiden.", "Damit die Viskosität bei hohen Temperaturen weniger stark abnimmt (Stabilisierung des Schmierfilms)."], ans: 3 },
+  { lf: 5, text: "Welches Bauteil im Dieselmotor sorgt primär für die Selbstzündung des Kraftstoffs?", opts: ["Der Turbolader, der durch sehr hohen Ladedruck die Einspritzung zündet.", "Die durch hohe Verdichtung erhitzte Luft im Brennraum.", "Der elektrische Zündfunke (wie beim Ottomotor).", "Die Glühkerze, die dauerhaft während des Betriebs heizt."], ans: 1 },
+  { lf: 5, text: "Was ist die Hauptaufgabe des Ölfilters im Schmierkreislauf?", opts: ["Ausfiltern von Abrieb, Verbrennungsrückständen und Rußpartikeln aus dem Ölstrom.", "Messung und Regulierung des Öldrucks im Schmiersystem.", "Kühlung des Motoröls durch Wärmetausch mit dem Kühlmittel.", "Umwandlung von Ölschadstoffen durch katalytische Wirkung."], ans: 0 },
+  { lf: 5, text: "Was ist die Folge, wenn kein Ventilspiel vorhanden ist (nach der Ventilspielprüfung)?", opts: ["Die Ventile schließen bei betriebswarmem Motor nicht mehr vollständig, was zu verbrannten Ventilsitzen führt.", "Der Motor wird extrem leise, da kein mechanisches Klappern mehr entsteht.", "Die Nockenwelle dreht schneller, da der Ventiltriebwiderstand sinkt.", "Der Kraftstoffverbrauch sinkt durch verringerte Pumpverluste."], ans: 0 },
   { lf: 5, text: "Wie erkennt man eine defekte Wasserpumpe, wenn kein äußerer Kühlmittelverlust sichtbar ist?", opts: ["Das Fahrzeug verbraucht mehr Öl.", "Die Motortemperatur steigt stark an, während der Kühler unten kalt bleibt (mangelnde Umwälzung).", "Die Heizung wird extrem heiß.", "Der Motor lässt sich nicht mehr abstellen."], ans: 1 },
-  { lf: 5, text: "Welchen Zweck erfüllt die Ventilüberschneidung am Ende des 4. Taktes?", opts: ["Sie verhindert das Anstoßen der Ventile am Kolben.", "Das ausströmende Abgas unterstützt durch seine Massenträgheit das Ansaugen von Frischgas (Spüleffekt).", "Sie dient der Kühlung der Zündkerze.", "Damit beide Nockenwellen synchron laufen."], ans: 1 },
-  { lf: 5, text: "Welches Schadensbild tritt auf, wenn ein Öl-Wasser-Wärmetauscher intern undicht wird?", opts: ["Der Kraftstoffverbrauch steigt.", "Motoröl gelangt in das Kühlmittel (bräunlicher Schleim im Ausgleichsbehälter) oder umgekehrt.", "Das Getriebe schaltet härter.", "Die Bremsleistung lässt nach."], ans: 1 },
-  { lf: 5, text: "Was ist die Aufgabe der Ausgleichswellen in einem Vierzylinder-Reihenmotor?", opts: ["Erhöhung der Motorleistung.", "Reduzierung von freien Massenkräften 2. Ordnung zur Verbesserung der Laufruhe.", "Antrieb der Klimaanlage.", "Kühlung des Kurbelgehäuses."], ans: 1 },
-  { lf: 5, text: "Wie wird das Verdichtungsverhältnis (epsilon) berechnet?", opts: ["Hubraum geteilt durch Kolbenfläche.", "(Hubvolumen + Kompressionsvolumen) geteilt durch Kompressionsvolumen.", "Zylinderzahl mal Hubraum.", "Drehmoment geteilt durch Drehzahl."], ans: 1 },
-  { lf: 5, text: "Was ist die fachgerechte Maßnahme bei Ölspuren auf dem Zahnriemen?", opts: ["Den Riemen mit Bremsenreiniger säubern.", "Die Leckage beseitigen (z. B. Wellendichtring) und den Zahnriemen zwingend erneuern, da Öl das Material zersetzt.", "Weiterfahren, da Öl den Riemen geschmeidig hält.", "Nur die Rollen tauschen."], ans: 1 },
-  { lf: 5, text: "Welche Funktion hat das Überdruckventil im Ölkreislauf?", opts: ["Es verhindert das Leerlaufen des Filters bei Motorstillstand.", "Es begrenzt den maximalen Öldruck bei hohen Drehzahlen oder kaltem, zähem Öl zum Schutz von Bauteilen.", "Es leitet Öl in den Brennraum.", "Es misst die Ölqualität."], ans: 1 },
-  { lf: 5, text: "Warum besitzen moderne Kolben oft eine graphitierte oder beschichtete Kolbenschaftfläche?", opts: ["Um die Optik zu verbessern.", "Zur Verminderung der Reibung und Vermeidung von Kolbenfressern in der Einlaufphase.", "Damit der Kolben leichter wird.", "Um die Wärmeabfuhr zu stoppen."], ans: 1 },
-  { lf: 5, text: "Welchen Vorteil bietet ein Zweimassenschwungrad (ZMS) gegenüber einem starren Schwungrad?", opts: ["Es ist wesentlich leichter.", "Es filtert Drehschwingungen des Motors effektiver vom Getriebe ab (Geräuschkomfort und Bauteilschutz).", "Es erhöht die Höchstgeschwindigkeit.", "Es ersetzt die Kupplungsscheibe."], ans: 1 },
-  { lf: 6, text: "Was beschreibt der Wert „640A\" auf einer Starterbatterie (12V 70Ah 640A EN)?", opts: ["Die Stromstärke, die die Batterie bei 20 °C für eine Stunde liefern kann.", "Den Kaltprüfstrom nach EN-Norm, den die Batterie bei -18 °C unter definierten Bedingungen liefern muss.", "Die Ladespannung des Generators.", "Den Kurzschlussstrom bei Kurzschluss der Pole im Sommer."], ans: 1 },
-  { lf: 6, text: "Beim Startversuch klackt der Starter nur einmal, die Spannung bricht auf 4V ein. Welche Ursache ist am wahrscheinlichsten?", opts: ["Der Zündanlassschalter ist defekt.", "Die Batterie ist entladen oder hat einen hohen Innenwiderstand (Defekt).", "Das Ritzel ist mit dem Zahnkranz verschweißt.", "Die Sicherung der Kraftstoffpumpe ist durchgebrannt."], ans: 1 },
-  { lf: 6, text: "Welchen Zweck erfüllt die Freilaufdiode im Generatorregler (parallel zur Erregerwicklung)?", opts: ["Sie wandelt Wechselstrom in Gleichstrom um.", "Sie schützt den Regeltransistor vor Induktionsspannungsspitzen beim Abschalten des Erregerstroms.", "Sie erhöht die Ladespannung auf 18 V.", "Sie verhindert das Entladen der Batterie über den Generator im Stand."], ans: 1 },
-  { lf: 6, text: "Ein deutlicher „Einbruch\" im Oszillogramm der Generatorspannung deutet auf welchen Fehler hin?", opts: ["Ein Lagerschaden am Generator.", "Eine defekte Plus- oder Minusdiode in der Gleichrichterbrücke.", "Ein gerissener Keilriemen.", "Eine zu volle Batterie."], ans: 1 },
-  { lf: 6, text: "Was ist die Hauptaufgabe des elektronischen Batteriesensors (EBS) am Minuspol?", opts: ["Er schaltet den Starter direkt ein.", "Er misst Strom, Spannung und Temperatur zur Berechnung des Ladezustands (SoC) und der Alterung (SoH).", "Er dient als Hauptsicherung für das Fahrzeug.", "Er wandelt die Batteriespannung für die Scheinwerfer um."], ans: 1 },
-  { lf: 6, text: "In welcher chemischen Form liegt das aktive Material der positiven Platte einer geladenen Blei-Säure-Batterie vor?", opts: ["Bleisulfat (PbSO4).", "Bleidioxid (PbO2).", "Schwammiges Blei (Pb).", "Schwefelsäure (H2SO4)."], ans: 1 },
-  { lf: 6, text: "Welches Bauteil im Starter schaltet den Hauptstrom von Klemme 30 auf den Motoranschluss?", opts: ["Der Einrückhebel.", "Die Kontaktbrücke im Magnetschalter.", "Der Rollenfreilauf.", "Das Planetengetriebe."], ans: 1 },
-  { lf: 6, text: "Warum steigt die Ladespannung des Generators bei sehr niedrigen Außentemperaturen an?", opts: ["Damit der Generator schneller warm wird.", "Um den höheren Innenwiderstand der kalten Batterie zu überwinden und eine ausreichende Ladung sicherzustellen.", "Weil die Kabel bei Kälte besser leiten.", "Um die Glühlampen vor dem Durchbrennen zu schützen."], ans: 1 },
-  { lf: 6, text: "Warum darf bei Fahrzeugen mit Start-Stopp-System keine Standard-Nassbatterie eingebaut werden?", opts: ["Weil die Pole nicht passen.", "Wegen der mangelnden Zyklenfestigkeit; nur AGM- oder EFB-Batterien halten den häufigen Startvorgängen und der Rekuperation stand.", "Weil Standardbatterien im Stehen explodieren.", "Da das Steuergerät nur AGM-Batterien über Bluetooth erkennt."], ans: 1 },
-  { lf: 6, text: "Welche Klemmenbezeichnung am Starter ist für das Startsignal vom Zündschloss vorgesehen?", opts: ["Klemme 15.", "Klemme 30.", "Klemme 31.", "Klemme 50."], ans: 3 },
-  { lf: 6, text: "Was versteht man unter der „Säureschichtung\" bei einer Starterbatterie?", opts: ["Das Mischen von Benzin und Säure.", "Die Ansammlung von hochkonzentrierter Säure am Boden der Zelle bei mangelnder Durchmischung.", "Den normalen Aufbau einer Batterie in Schichten.", "Eine Schutzschicht auf dem Gehäuse."], ans: 1 },
-  { lf: 6, text: "Wie wird das Magnetfeld im Rotor eines Klauenpolgenerators beim Startvorgang initial aufgebaut?", opts: ["Durch Permanentmagnete im Gehäuse.", "Durch den Erregerstrom (Vorerregung) aus der Batterie über die Kohlebürsten und Schleifringe.", "Durch die Restfeuchtigkeit in der Luft.", "Durch die mechanische Reibung der Lager."], ans: 1 },
-  { lf: 6, text: "Welche Aufgabe hat die COM-Schnittstelle (LIN-Bus) eines modernen Generators?", opts: ["Übertragung von Radiosignalen.", "Kommunikation zwischen Motorsteuergerät und Generatorregler zur variablen Einstellung der Ladespannung.", "Verbindung zum Internet für Software-Updates.", "Messung des Reifendrucks über den Keilriemen."], ans: 1 },
-  { lf: 6, text: "Was passiert, wenn das Starter-Ritzel nach dem Startvorgang nicht schnell genug ausspurt?", opts: ["Der Motor geht sofort aus.", "Der Starter wird durch die hohe Motordrehzahl überdreht und zerstört (Fliehkräfte), falls der Freilauf versagt.", "Die Batterie wird geladen.", "Das Auto fährt rückwärts."], ans: 1 },
-  { lf: 6, text: "Was beschreibt die Kennzeichnung „ETN\" (European Type Number) auf einer Starterbatterie?", opts: ["Angabe des Herstellungslandes.", "Ein standardisierter Code, der Kapazität, Kaltstartstrom, Spannung, Bodenleiste und Polanordnung beschreibt.", "Die Telefonnummer des Notdienstes.", "Das Verfallsdatum der Säure."], ans: 1 },
-  { lf: 6, text: "Welchen Zweck hat die „Ruhestromabschaltung\" eines Energiemanagementsystems?", opts: ["Um das Radio leiser zu machen.", "Um die Entladung der Starterbatterie durch nicht notwendige Verbraucher bei längerem Stillstand zu verhindern.", "Damit die Alarmanlage besser funktioniert.", "Um die Werkstattbeleuchtung zu steuern."], ans: 1 },
-  { lf: 6, text: "Warum darf ein Generator niemals ohne angeschlossene Batterie betrieben werden?", opts: ["Weil der Motor dann zu laut wird.", "Da die Batterie als Puffer dient; ohne sie können Spannungsspitzen die Dioden des Gleichrichters und elektronische Steuergeräte zerstören.", "Weil der Keilriemen dann rutscht.", "Damit die Batterie nicht rostet."], ans: 1 },
-  { lf: 6, text: "Wie hoch ist die Ladeschlussspannung einer 12V-Blei-Säure-Batterie bei 20 °C üblicherweise eingestellt?", opts: ["12,0 V.", "14,4 V.", "17,5 V.", "24,0 V."], ans: 1 },
-  { lf: 6, text: "Der Spannungsabfall auf der Plus-Zuleitung zum Starter beträgt 1,5 V. Was ist die Folge?", opts: ["Der Starter dreht schneller.", "Die Startleistung sinkt erheblich, da am Startermotor nicht mehr genügend Spannung ankommt.", "Die Batterie wird schneller geladen.", "Die Leitung wird kälter."], ans: 1 },
-  { lf: 6, text: "Welche Wicklung im Magnetschalter wird nach dem Einspuren abgeschaltet?", opts: ["Haltewicklung.", "Einzugswicklung.", "Erregerwicklung.", "Bremswicklung."], ans: 1 },
+  { lf: 5, text: "Welchen Zweck erfüllt die Ventilüberschneidung am Ende des 4. Taktes?", opts: ["Sie dient der Kühlung der Zündkerze durch Frischgasströmung.", "Damit beide Nockenwellen synchron laufen.", "Sie verhindert das mechanische Anstoßen der Ventile am Kolben.", "Das ausströmende Abgas unterstützt durch seine Massenträgheit das Ansaugen von Frischgas."], ans: 3 },
+  { lf: 5, text: "Welches Schadensbild tritt auf, wenn ein Öl-Wasser-Wärmetauscher intern undicht wird?", opts: ["Der Kraftstoffverbrauch steigt.", "Das Getriebe schaltet härter.", "Die Bremsleistung lässt nach.", "Motoröl gelangt in das Kühlmittel (bräunlicher Schleim im Ausgleichsbehälter) oder umgekehrt."], ans: 3 },
+  { lf: 5, text: "Was ist die Aufgabe der Ausgleichswellen in einem Vierzylinder-Reihenmotor?", opts: ["Erhöhung der Motorleistung.", "Antrieb der Klimaanlage.", "Reduzierung von freien Massenkräften 2. Ordnung zur Verbesserung der Laufruhe.", "Kühlung des Kurbelgehäuses."], ans: 2 },
+  { lf: 5, text: "Wie wird das Verdichtungsverhältnis (epsilon) berechnet?", opts: ["Zylinderzahl multipliziert mit dem Hubvolumen eines Zylinders.", "Hubraum dividiert durch die Kolbenfläche in cm².", "(Hubvolumen + Kompressionsvolumen) geteilt durch das Kompressionsvolumen.", "Drehmoment geteilt durch Drehzahl (entspricht Leistung)."], ans: 2 },
+  { lf: 5, text: "Was ist die fachgerechte Maßnahme bei Ölspuren auf dem Zahnriemen?", opts: ["Den Riemen mit Bremsenreiniger reinigen und weiterbetreiben.", "Nur die Umlenkrollen tauschen, da diese das Öl aufgenommen haben.", "Weiterfahren, da Öl den Gummi geschmeidig hält und Risse verhindert.", "Leckage beseitigen und den Zahnriemen erneuern, da Öl das Material zersetzt."], ans: 3 },
+  { lf: 5, text: "Welche Funktion hat das Überdruckventil im Ölkreislauf?", opts: ["Es leitet überschüssiges Öl in den Brennraum.", "Es misst kontinuierlich die Ölqualität.", "Es begrenzt den maximalen Öldruck bei hohen Drehzahlen oder zähem Kaltstartöl.", "Es verhindert das Leerlaufen des Ölfilters bei stehendem Motor."], ans: 2 },
+  { lf: 5, text: "Warum besitzen moderne Kolben oft eine graphitierte oder beschichtete Kolbenschaftfläche?", opts: ["Zur Verminderung der Reibung und Vermeidung von Kolbenfressern in der Einlaufphase.", "Damit der Kolben leichter wird und das Trägheitsmoment sinkt.", "Um die Optik zu verbessern und den Kundenservice zu vereinfachen.", "Um die Wärmeabfuhr in Richtung Ölwanne zu stoppen und die Kolbentemperatur zu erhöhen."], ans: 0 },
+  { lf: 5, text: "Welchen Vorteil bietet ein Zweimassenschwungrad (ZMS) gegenüber einem starren Schwungrad?", opts: ["Es ist wesentlich leichter und reduziert das Trägheitsmoment des Antriebsstrangs.", "Es erhöht die Höchstgeschwindigkeit durch optimierte Drehmomentweitergabe.", "Es filtert Drehschwingungen des Motors effektiver vom Getriebe ab (Komfort und Bauteilschutz).", "Es ersetzt die Kupplungsscheibe bei modernen Doppelkupplungsgetrieben."], ans: 2 },
+  { lf: 6, text: "Was beschreibt der Wert „640A\" auf einer Starterbatterie (12V 70Ah 640A EN)?", opts: ["Den Kaltprüfstrom nach EN-Norm, den die Batterie bei -18 Grad C liefern muss.", "Die Stromstärke, die die Batterie bei 20 Grad C für eine Stunde liefern kann.", "Den maximalen Kurzschlussstrom bei direktem Pol-Kurzschluss.", "Die Ladespannung des Generators dividiert durch den Innenwiderstand."], ans: 0 },
+  { lf: 6, text: "Beim Startversuch klackt der Starter nur einmal, die Spannung bricht auf 4V ein. Welche Ursache ist am wahrscheinlichsten?", opts: ["Das Ritzel ist mit dem Zahnkranz des Schwungrads verschweißt.", "Die Batterie ist entladen oder hat einen hohen Innenwiderstand (Defekt).", "Der Zündanlassschalter ist defekt und gibt kein Signal weiter.", "Die Sicherung der Kraftstoffpumpe ist durchgebrannt."], ans: 1 },
+  { lf: 6, text: "Welchen Zweck erfüllt die Freilaufdiode im Generatorregler (parallel zur Erregerwicklung)?", opts: ["Sie verhindert das Entladen der Batterie über den Generator bei stehendem Motor.", "Sie erhöht die Ladespannung auf den erforderlichen Sollwert von ca. 14,4 V.", "Sie wandelt den erzeugten Wechselstrom des Generators in Gleichstrom um.", "Sie schützt den Regeltransistor vor Induktionsspannungsspitzen beim Abschalten des Erregerstroms."], ans: 3 },
+  { lf: 6, text: "Ein deutlicher „Einbruch\" im Oszillogramm der Generatorspannung deutet auf welchen Fehler hin?", opts: ["Ein Lagerschaden am Generator verursacht periodische Amplitudenschwankungen.", "Eine defekte Plus- oder Minusdiode in der Gleichrichterbrücke.", "Ein gerissener Keilriemen mit periodischem Schlupf.", "Eine zu stark geladene Batterie mit interner Gasung."], ans: 1 },
+  { lf: 6, text: "Was ist die Hauptaufgabe des elektronischen Batteriesensors (EBS) am Minuspol?", opts: ["Er dient als Hauptsicherung für den Anlasserkreis bei Kurzschluss.", "Er wandelt die Batteriespannung für empfindliche Verbraucher um.", "Er misst Strom, Spannung und Temperatur zur Berechnung von SoC und SoH.", "Er schaltet den Starter direkt ein, sobald er das Startsignal erhält."], ans: 2 },
+  { lf: 6, text: "In welcher chemischen Form liegt das aktive Material der positiven Platte einer geladenen Blei-Säure-Batterie vor?", opts: ["Bleisulfat (PbSO4) – liegt nur bei entladener Batterie vor.", "Bleidioxid (PbO2).", "Schwammiges Blei (Pb) – aktives Material der negativen Platte.", "Schwefelsäure (H2SO4) – ist der Elektrolyt, kein Plattenmaterial."], ans: 1 },
+  { lf: 6, text: "Welches Bauteil im Starter schaltet den Hauptstrom von Klemme 30 auf den Motoranschluss?", opts: ["Der Rollenfreilauf (ermöglicht Ausspuren nach dem Start).", "Das Planetengetriebe (übersetzt das Drehmoment ins Ritzel).", "Die Kontaktbrücke im Magnetschalter.", "Der Einrückhebel (schiebt das Ritzel in den Zahnkranz)."], ans: 2 },
+  { lf: 6, text: "Warum steigt die Ladespannung des Generators bei sehr niedrigen Außentemperaturen an?", opts: ["Damit der Generator durch erhöhte Erregung schneller warm wird.", "Weil Kupferkabel bei Kälte einen geringeren Widerstand aufweisen.", "Um die Glühlampen im Bordnetz vor dem Durchbrennen zu schützen.", "Um den höheren Innenwiderstand der kalten Batterie zu überwinden und ausreichend zu laden."], ans: 3 },
+  { lf: 6, text: "Warum darf bei Fahrzeugen mit Start-Stopp-System keine Standard-Nassbatterie eingebaut werden?", opts: ["Weil Standardbatterien bei häufigen Starts in kurzer Zeit explodieren können.", "Da das Steuergerät nur AGM-Batterien über das BEM-Protokoll erkennen kann.", "Wegen der mangelnden Zyklenfestigkeit; nur AGM- oder EFB-Batterien halten den häufigen Starts stand.", "Weil die Pole einer Standardbatterie nicht in das Start-Stopp-Klemmensystem passen."], ans: 2 },
+  { lf: 6, text: "Welche Klemmenbezeichnung am Starter ist für das Startsignal vom Zündschloss vorgesehen?", opts: ["Klemme 15 (Zündungsplus, hinter Zündschloss).", "Klemme 30 (Dauerplus direkt von der Batterie).", "Klemme 31 (Fahrzeugmasse).", "Klemme 50."], ans: 3 },
+  { lf: 6, text: "Was versteht man unter der „Säureschichtung\" bei einer Starterbatterie?", opts: ["Eine Schutzschicht aus Kunststoff auf dem Batteriegehäuse gegen Säurespritzer.", "Den normalen Schichtenaufbau von Plus- und Minusplatten in der Zelle.", "Das Mischen von konzentrierter Schwefelsäure mit Kraftstoffresten.", "Die Ansammlung hochkonzentrierter Säure am Zellenboden bei mangelnder Durchmischung."], ans: 3 },
+  { lf: 6, text: "Wie wird das Magnetfeld im Rotor eines Klauenpolgenerators beim Startvorgang initial aufgebaut?", opts: ["Durch Permanentmagnete im Gehäuse (Restmagnetismus reicht aus).", "Durch den Erregerstrom aus der Batterie über Kohlebürsten und Schleifringe.", "Durch mechanische Reibung der Lager, die ausreichend elektrische Ladung erzeugt.", "Durch die Restfeuchtigkeit der Luft, die einen minimalen Entladestrom ermöglicht."], ans: 1 },
+  { lf: 6, text: "Welche Aufgabe hat die COM-Schnittstelle (LIN-Bus) eines modernen Generators?", opts: ["Messung des Reifendrucks über den Keilriemen-Sensor.", "Verbindung zum Internet für Over-the-Air Software-Updates.", "Kommunikation zwischen Motorsteuergerät und Generatorregler zur variablen Ladespannung.", "Übertragung von Radiosignalen auf die Fahrzeugantennen."], ans: 2 },
+  { lf: 6, text: "Was passiert, wenn das Starter-Ritzel nach dem Startvorgang nicht schnell genug ausspurt?", opts: ["Die Batterie wird durch Rückstrom vom Motor schnell geladen.", "Der Motor geht sofort aus, da Ritzel und Zahnkranz blockieren.", "Das Fahrzeug rollt rückwärts, da der Freilauf sperrt.", "Der Starter wird durch die hohe Motordrehzahl überdreht und zerstört, falls der Freilauf versagt."], ans: 3 },
+  { lf: 6, text: "Was beschreibt die Kennzeichnung „ETN\" (European Type Number) auf einer Starterbatterie?", opts: ["Das Verfallsdatum der Schwefelsäure gemäß EU-Batterieverordnung.", "Ein standardisierter Code, der Kapazität, Kaltstartstrom, Spannung und Polanordnung beschreibt.", "Die Angabe des Herstellungslandes nach ISO 3166-Länderschlüssel.", "Die Servicerufnummer des Herstellers für Reklamationen."], ans: 1 },
+  { lf: 6, text: "Welchen Zweck hat die „Ruhestromabschaltung\" eines Energiemanagementsystems?", opts: ["Um die Entladung der Starterbatterie durch nicht notwendige Verbraucher bei längerem Stillstand zu verhindern.", "Damit die Alarmanlage bei Aktivierung das Bordnetz nicht überlastet.", "Um das Radio bei laufendem Motor automatisch leiser zu schalten.", "Zur Steuerung der Werkstattbeleuchtung über das Fahrzeug-Energiemanagement."], ans: 0 },
+  { lf: 6, text: "Warum darf ein Generator niemals ohne angeschlossene Batterie betrieben werden?", opts: ["Weil der Keilriemen ohne die Puffermasse der Batterie durchrutscht und reißt.", "Da die Batterie als Puffer dient; ohne sie können Spannungsspitzen Dioden und Steuergeräte zerstören.", "Damit die Batterie nicht durch Überstrom korrodiert.", "Weil der Motor ohne Batterie zu laut läuft."], ans: 1 },
+  { lf: 6, text: "Wie hoch ist die Ladeschlussspannung einer 12V-Blei-Säure-Batterie bei 20 °C üblicherweise eingestellt?", opts: ["12,0 V (Leerlaufspannung einer vollen Batterie ohne Last).", "17,5 V (zu hoch; würde zur Gasung führen).", "14,4 V.", "24,0 V (Nennspannung von Lkw-Bordnetzen)."], ans: 2 },
+  { lf: 6, text: "Der Spannungsabfall auf der Plus-Zuleitung zum Starter beträgt 1,5 V. Was ist die Folge?", opts: ["Die Leitung kühlt sich durch den erhöhten Stromfluss stärker ab.", "Die Batterie wird schneller geladen, da weniger Spannung beim Starter ankommt.", "Die Startleistung sinkt erheblich, da am Startermotor nicht mehr genügend Spannung ankommt.", "Der Starter dreht schneller, da der Spannungsabfall die Freilaufbremse löst."], ans: 2 },
+  { lf: 6, text: "Welche Wicklung im Magnetschalter wird nach dem Einspuren abgeschaltet?", opts: ["Haltewicklung (bleibt aktiv, solange das Startsignal anliegt).", "Bremswicklung (hält das Ritzel im Zahnkranz).", "Erregerwicklung (versorgt den Startermotor mit Strom).", "Einzugswicklung."], ans: 3 },
   { lf: 1, text: "Welches Dokument liefert die verbindlichen Informationen über die fahrzeugspezifischen Wartungsumfänge?", opts: ["Die Zulassungsbescheinigung Teil II.", "Der aktuelle Wartungsplan des Fahrzeugherstellers.", "Die Betriebsanleitung des Fahrzeughalters.", "Die Rechnung der letzten Hauptuntersuchung."], ans: 1 },
-  { lf: 1, text: "Ein Messschieber ist an einer Bremsscheibe angesetzt. Die Nullmarke des Nonius steht auf der Hauptskala zwischen 22 mm und 23 mm. Der 6. Teilstrich des Nonius (0,05er-Teilung) fluchtet exakt mit einem Teilstrich der Hauptskala. Welches Maß ist abzulesen?", opts: ["22,06 mm.", "22,30 mm.", "22,60 mm.", "23,06 mm."], ans: 1 },
-  { lf: 1, text: "Welches Werkzeug ist zum fachgerechten Anziehen einer Ölablassschraube mit einem Drehmoment von 30 Nm zwingend vorgeschrieben?", opts: ["Druckluftschlagschrauber mit Stufenregelung.", "Kalibrierter Drehmomentschlüssel.", "Ring-Maul-Schlüssel mit Verlängerung.", "Wasserpumpenzange mit Schonbacken."], ans: 1 },
-  { lf: 1, text: "Das Verschleißbild eines Vorderreifens zeigt an der Innen- und Außenseite der Lauffläche erhöhten Abrieb, während die Mitte der Lauffläche noch ausreichend Profil aufweist. Welche Ursache liegt vor?", opts: ["Zu hoher Reifendruck.", "Zu geringer Reifendruck.", "Positiver Sturz.", "Defekter Stoßdämpfer."], ans: 1 },
-  { lf: 1, text: "Warum darf Bremsflüssigkeit nicht in das Altöl entsorgt werden?", opts: ["Weil sie den Heizwert des Altöls zu stark erhöht.", "Weil sie als hygroskopischer Stoff die Aufbereitung des Altöls stört.", "Weil sie die Viskosität des Öls für die Deponierung verringert.", "Es gibt keinen Grund; beide Stoffe sind mineralölbasiert."], ans: 1 },
-  { lf: 1, text: "Bei einer Inspektion wird der Frostschutzgehalt der Kühlflüssigkeit gemessen. Welches Instrument wird hierfür genutzt?", opts: ["Aräometer oder Refraktometer.", "Manometer.", "Multimeter.", "Mikrometer."], ans: 0 },
-  { lf: 1, text: "Welche Information gibt die Viskositätsklasse SAE 5W-30 über ein Motoröl an?", opts: ["Das Öl ist ein Einbereichsöl für den Sommer.", "Die Zahl 5W steht für das Fließverhalten bei Kälte.", "Die Zahl 30 gibt die maximale Einsatzdauer in Tagen an.", "Das Öl darf nur in Dieselmotoren verwendet werden."], ans: 1 },
-  { lf: 1, text: "Was bedeutet die Kennzeichnung „DOT 4\" auf einem Bremsflüssigkeitsgebinde?", opts: ["Die Flüssigkeit hat eine Silikonbasis.", "Es handelt sich um eine Qualitätsnorm für den Siedepunkt.", "Die Flüssigkeit darf 4 Jahre verwendet werden.", "Die Flüssigkeit ist nur für Allradfahrzeuge geeignet."], ans: 1 },
-  { lf: 1, text: "Welches Symbol auf einem Gebinde weist auf eine Gefahr für die Gewässer hin?", opts: ["Flamme über einem Kreis.", "Totenkopf mit gekreuzten Knochen.", "Absterbender Baum und Fisch.", "Ausrufezeichen."], ans: 2 },
-  { lf: 1, text: "Wie ist mit einem ölverschmutzten Lappen nach der Arbeit umzugehen?", opts: ["Im Restmüll entsorgen.", "In einen offenen Metalleimer werfen.", "In einen verschließbaren Metallbehälter (Brandschutz) entsorgen.", "Mit Wasser auswaschen und trocknen."], ans: 2 },
-  { lf: 1, text: "Die Skalenhülse einer Bügelmessschraube zeigt 15 mm und einen zusätzlichen halben Millimeter (0,5 mm) unten. Die Trommelskala steht auf dem Wert 32. Welches Maß ist dargestellt?", opts: ["15,32 mm.", "15,82 mm.", "16,32 mm.", "15,50 mm."], ans: 1 },
-  { lf: 1, text: "Was ist beim Anheben eines Fahrzeugs auf einer 2-Säulen-Hebebühne zu beachten?", opts: ["Die Türen müssen während des Hebens geöffnet sein.", "Die Aufnahmepunkte des Herstellers müssen genutzt werden.", "Das Fahrzeug muss mit Seilen an der Decke gesichert werden.", "Der Reifendruck muss vorher auf 3 bar erhöht werden."], ans: 1 },
-  { lf: 1, text: "Was ist der Unterschied zwischen einer Inspektion und einer Hauptuntersuchung (HU)?", opts: ["Die Inspektion ist eine gesetzliche Pflicht, die HU ist freiwillig.", "Die Inspektion dient der Werterhaltung, die HU der Verkehrssicherheit (StVZO).", "Es gibt keinen Unterschied.", "Die HU darf nur vom Lehrling durchgeführt werden."], ans: 1 },
-  { lf: 1, text: "Welcher Stoff muss bei der Entsorgung von Klimaanlagen separat aufgefangen werden?", opts: ["Stickstoff.", "Kältemittel (z. B. R1234yf).", "Scheibenreiniger.", "Batteriesäure."], ans: 1 },
-  { lf: 1, text: "Was bedeutet die „Vollständige Handlung\" im Werkstattalltag?", opts: ["Das schnelle Abarbeiten von Kundenaufträgen ohne Rückfragen.", "Ein Prozess von der Information über die Planung bis zur Reflexion des Ergebnisses.", "Das vollständige Zerlegen eines Motors.", "Das Ausfüllen aller Felder im Wartungsplan."], ans: 1 },
-  { lf: 1, text: "Warum wird bei der Inspektion der Pollenfilter (Innenraumfilter) gewechselt?", opts: ["Um die Motorleistung zu erhöhen.", "Um die Luftqualität im Innenraum und die Funktion der Defrost-Anlage zu sichern.", "Damit der Kraftstoffverbrauch sinkt.", "Um den Reifendruck zu überwachen."], ans: 1 },
+  { lf: 1, text: "Ein Messschieber ist an einer Bremsscheibe angesetzt. Die Nullmarke des Nonius steht auf der Hauptskala zwischen 22 mm und 23 mm. Der 6. Teilstrich des Nonius (0,05er-Teilung) fluchtet exakt mit einem Teilstrich der Hauptskala. Welches Maß ist abzulesen?", opts: ["22,30 mm.", "22,06 mm.", "22,60 mm.", "23,06 mm."], ans: 0 },
+  { lf: 1, text: "Welches Werkzeug ist zum fachgerechten Anziehen einer Ölablassschraube mit einem Drehmoment von 30 Nm zwingend vorgeschrieben?", opts: ["Kalibrierter Drehmomentschlüssel.", "Druckluftschlagschrauber mit Stufenregelung.", "Ring-Maul-Schlüssel mit Verlängerung.", "Wasserpumpenzange mit Schonbacken."], ans: 0 },
+  { lf: 1, text: "Das Verschleißbild eines Vorderreifens zeigt an der Innen- und Außenseite der Lauffläche erhöhten Abrieb, während die Mitte der Lauffläche noch ausreichend Profil aufweist. Welche Ursache liegt vor?", opts: ["Zu geringer Reifendruck.", "Zu hoher Reifendruck.", "Positiver Sturz.", "Defekter Stoßdämpfer."], ans: 0 },
+  { lf: 1, text: "Warum darf Bremsflüssigkeit nicht in das Altöl entsorgt werden?", opts: ["Weil sie als hygroskopischer Stoff die Aufbereitung des Altöls stört.", "Weil sie den Heizwert des Altöls zu stark erhöht.", "Weil sie die Viskosität des Öls für die Deponierung verringert.", "Es gibt keinen Grund; beide Stoffe sind mineralölbasiert."], ans: 0 },
+  { lf: 1, text: "Bei einer Inspektion wird der Frostschutzgehalt der Kühlflüssigkeit gemessen. Welches Instrument wird hierfür genutzt?", opts: ["Manometer.", "Multimeter.", "Mikrometer.", "Aräometer oder Refraktometer."], ans: 3 },
+  { lf: 1, text: "Welche Information gibt die Viskositätsklasse SAE 5W-30 über ein Motoröl an?", opts: ["Das Öl ist ein Einbereichsöl für den Sommer.", "Die Zahl 30 gibt die maximale Einsatzdauer in Tagen an.", "Das Öl darf nur in Dieselmotoren verwendet werden.", "Die Zahl 5W steht für das Fließverhalten bei Kälte."], ans: 3 },
+  { lf: 1, text: "Was bedeutet die Kennzeichnung „DOT 4\" auf einem Bremsflüssigkeitsgebinde?", opts: ["Die Flüssigkeit hat eine Silikonbasis.", "Die Flüssigkeit darf 4 Jahre verwendet werden.", "Die Flüssigkeit ist nur für Allradfahrzeuge geeignet.", "Es handelt sich um eine Qualitätsnorm für den Siedepunkt."], ans: 3 },
+  { lf: 1, text: "Welches Symbol auf einem Gebinde weist auf eine Gefahr für die Gewässer hin?", opts: ["Absterbender Baum und Fisch.", "Flamme über einem Kreis.", "Totenkopf mit gekreuzten Knochen.", "Ausrufezeichen."], ans: 0 },
+  { lf: 1, text: "Wie ist mit einem ölverschmutzten Lappen nach der Arbeit umzugehen?", opts: ["In einen verschließbaren Metallbehälter (Brandschutz) entsorgen.", "Im Restmüll entsorgen.", "In einen offenen Metalleimer werfen.", "Mit Wasser auswaschen und trocknen."], ans: 0 },
+  { lf: 1, text: "Die Skalenhülse einer Bügelmessschraube zeigt 15 mm und einen zusätzlichen halben Millimeter (0,5 mm) unten. Die Trommelskala steht auf dem Wert 32. Welches Maß ist dargestellt?", opts: ["15,32 mm.", "16,32 mm.", "15,50 mm.", "15,82 mm."], ans: 3 },
+  { lf: 1, text: "Was ist beim Anheben eines Fahrzeugs auf einer 2-Säulen-Hebebühne zu beachten?", opts: ["Die Türen müssen während des Hebens geöffnet sein.", "Das Fahrzeug muss mit Seilen an der Decke gesichert werden.", "Die Aufnahmepunkte des Herstellers müssen genutzt werden.", "Der Reifendruck muss vorher auf 3 bar erhöht werden."], ans: 2 },
+  { lf: 1, text: "Was ist der Unterschied zwischen einer Inspektion und einer Hauptuntersuchung (HU)?", opts: ["Die Inspektion dient der Werterhaltung, die HU der Verkehrssicherheit (StVZO).", "Die Inspektion ist eine gesetzliche Pflicht, die HU ist freiwillig.", "Es gibt keinen Unterschied.", "Die HU darf nur vom Lehrling durchgeführt werden."], ans: 0 },
+  { lf: 1, text: "Welcher Stoff muss bei der Entsorgung von Klimaanlagen separat aufgefangen werden?", opts: ["Stickstoff.", "Scheibenreiniger.", "Batteriesäure.", "Kältemittel (z. B. R1234yf)."], ans: 3 },
+  { lf: 1, text: "Was bedeutet die „Vollständige Handlung\" im Werkstattalltag?", opts: ["Das schnelle Abarbeiten von Kundenaufträgen ohne Rückfragen.", "Das vollständige Zerlegen eines Motors.", "Das Ausfüllen aller Felder im Wartungsplan.", "Ein Prozess von der Information über die Planung bis zur Reflexion des Ergebnisses."], ans: 3 },
+  { lf: 1, text: "Warum wird bei der Inspektion der Pollenfilter (Innenraumfilter) gewechselt?", opts: ["Um die Luftqualität im Innenraum und die Funktion der Defrost-Anlage zu sichern.", "Um die Motorleistung zu erhöhen.", "Damit der Kraftstoffverbrauch sinkt.", "Um den Reifendruck zu überwachen."], ans: 0 },
   { lf: 1, text: "Was versteht man unter dem Begriff „Hygroskopie\" bei Bremsflüssigkeit?", opts: ["Die Fähigkeit, Metall zu schmieren.", "Die Eigenschaft, Wasser aus der Umgebungsluft aufzunehmen.", "Die Beständigkeit gegen hohe Temperaturen.", "Die Farbe der Flüssigkeit."], ans: 1 },
-  { lf: 1, text: "Worauf deutet ein einseitig abgenutzter Reifen (nur Innenkante) hin?", opts: ["Zu hoher Luftdruck.", "Fehlerhafte Achsgeometrie (z. B. Sturz oder Spur falsch).", "Zu schwere Beladung im Kofferraum.", "Falsche Felgengröße."], ans: 1 },
-  { lf: 2, text: "Welchen Vorteil bietet die Verwendung von Aluminiumlegierungen (Dichte ca. 2,7 g/cm³) gegenüber Stahl im Fahrzeugbau?", opts: ["Höherer Schmelzpunkt.", "Gewichtsreduzierung bei vergleichbarer Festigkeit (Leichtbau).", "Günstigerer Preis.", "Leichtere Schweißbarkeit mit Elektrode."], ans: 1 },
+  { lf: 1, text: "Worauf deutet ein einseitig abgenutzter Reifen (nur Innenkante) hin?", opts: ["Zu hoher Luftdruck.", "Zu schwere Beladung im Kofferraum.", "Falsche Felgengröße.", "Fehlerhafte Achsgeometrie (z. B. Sturz oder Spur falsch)."], ans: 3 },
+  { lf: 2, text: "Welchen Vorteil bietet die Verwendung von Aluminiumlegierungen (Dichte ca. 2,7 g/cm³) gegenüber Stahl im Fahrzeugbau?", opts: ["Höherer Schmelzpunkt.", "Günstigerer Preis.", "Gewichtsreduzierung bei vergleichbarer Festigkeit (Leichtbau).", "Leichtere Schweißbarkeit mit Elektrode."], ans: 2 },
   { lf: 2, text: "Eine Schraube ist mit „8.8\" gekennzeichnet. Was lässt sich aus der ersten Zahl berechnen?", opts: ["Die Mindeststreckgrenze (80 N/mm²).", "Die Nennzugfestigkeit (8 × 100 = 800 N/mm²).", "Der Durchmesser (8 mm).", "Die Steigung (0,8 mm)."], ans: 1 },
-  { lf: 2, text: "Welches Verfahren schützt Stahlbleche am effektivsten vor Korrosion?", opts: ["Einfetten.", "Verzinken (Feuer- oder Elektrolytverzinken).", "Polieren.", "Sandstrahlen."], ans: 1 },
+  { lf: 2, text: "Welches Verfahren schützt Stahlbleche am effektivsten vor Korrosion?", opts: ["Verzinken (Feuer- oder Elektrolytverzinken).", "Einfetten.", "Polieren.", "Sandstrahlen."], ans: 0 },
   { lf: 2, text: "Was kennzeichnet eine Passung vom Typ H7/g6?", opts: ["Eine Presspassung.", "Eine Spielpassung.", "Eine Übergangspassung.", "Eine Schweißverbindung."], ans: 1 },
-  { lf: 2, text: "Welcher Werkstoff ist ein Thermoplast und kann durch Erwärmen verformt werden?", opts: ["Epoxidharz.", "Polypropylen (PP).", "Polyurethan (vernetzt).", "Gusseisen."], ans: 1 },
+  { lf: 2, text: "Welcher Werkstoff ist ein Thermoplast und kann durch Erwärmen verformt werden?", opts: ["Polypropylen (PP).", "Epoxidharz.", "Polyurethan (vernetzt).", "Gusseisen."], ans: 0 },
   { lf: 2, text: "Wie groß ist die Dichte von Stahl im Durchschnitt?", opts: ["2,7 kg/dm³.", "7,85 kg/dm³.", "1,0 kg/dm³.", "15,0 kg/dm³."], ans: 1 },
-  { lf: 2, text: "Was beschreibt die „Streckgrenze\" eines Werkstoffs?", opts: ["Den Punkt, an dem der Werkstoff bricht.", "Die Grenze, bis zu der ein Werkstoff elastisch verformbar ist.", "Die Temperatur, bei der er schmilzt.", "Den Widerstand gegen Eindringen eines Prüfkörpers."], ans: 1 },
-  { lf: 2, text: "Welches Fügeverfahren ist unlösbar?", opts: ["Schrauben.", "Nieten.", "Klemmen.", "Stiften."], ans: 1 },
-  { lf: 2, text: "Welches Werkzeug wird zum Trennen von festgerosteten Muttern verwendet, wenn die Schraube nicht erhalten bleiben muss?", opts: ["Mutternsprenger.", "Gewindebohrer.", "Reibahle.", "Zentrierbohrer."], ans: 0 },
-  { lf: 2, text: "Wofür wird ein Drehmoment-Winkel-Anzugsverfahren (z. B. 30 Nm + 90°) verwendet?", opts: ["Um Zeit zu sparen.", "Um eine exakt definierte Vorspannkraft in der Schraube zu erreichen (Dehnschrauben).", "Damit die Schraube bricht.", "Nur bei Aluminiumschrauben."], ans: 1 },
-  { lf: 2, text: "Welcher Kunststoff wird häufig für Stoßfängerabdeckungen verwendet, da er zäh und elastisch ist?", opts: ["Glas (ESG).", "EPDM/PP-Compound.", "Bakelit.", "Polystyrol (hart)."], ans: 1 },
-  { lf: 2, text: "Was ist beim Bohren von Edelstahl (V2A) zu beachten?", opts: ["Hohe Drehzahl, kein Druck.", "Niedrige Schnittgeschwindigkeit und ausreichende Kühlung.", "Es kann mit Holzbohrern gebohrt werden.", "Edelstahl kann nicht gebohrt werden."], ans: 1 },
-  { lf: 2, text: "Welche Funktion hat eine Unterlegscheibe primär?", opts: ["Sicherung gegen Losdrehen.", "Vergrößerung der Kraftangriffsfläche zur Schonung der Bauteiloberfläche.", "Abdichtung gegen Öl.", "Dekoration."], ans: 1 },
-  { lf: 2, text: "Was versteht man unter „Löten\" im Gegensatz zum „Schweißen\"?", opts: ["Beim Löten schmelzen die Grundwerkstoffe nicht.", "Löten ist immer fester als Schweißen.", "Schweißen benötigt kein Zusatzmetall.", "Es gibt keinen Unterschied."], ans: 0 },
-  { lf: 2, text: "Wie wird die Festigkeit von Kunststoff durch Glasfasern beeinflusst?", opts: ["Sie sinkt.", "Sie steigt erheblich (GFK).", "Der Kunststoff wird flüssig.", "Die Farbe ändert sich zu Blau."], ans: 1 },
+  { lf: 2, text: "Was beschreibt die „Streckgrenze\" eines Werkstoffs?", opts: ["Den Punkt, an dem der Werkstoff bricht.", "Die Temperatur, bei der er schmilzt.", "Den Widerstand gegen Eindringen eines Prüfkörpers.", "Die Grenze, bis zu der ein Werkstoff elastisch verformbar ist."], ans: 3 },
+  { lf: 2, text: "Welches Fügeverfahren ist unlösbar?", opts: ["Schrauben.", "Klemmen.", "Nieten.", "Stiften."], ans: 2 },
+  { lf: 2, text: "Welches Werkzeug wird zum Trennen von festgerosteten Muttern verwendet, wenn die Schraube nicht erhalten bleiben muss?", opts: ["Gewindebohrer.", "Mutternsprenger.", "Reibahle.", "Zentrierbohrer."], ans: 1 },
+  { lf: 2, text: "Wofür wird ein Drehmoment-Winkel-Anzugsverfahren (z. B. 30 Nm + 90°) verwendet?", opts: ["Um Zeit zu sparen.", "Damit die Schraube bricht.", "Nur bei Aluminiumschrauben.", "Um eine exakt definierte Vorspannkraft in der Schraube zu erreichen (Dehnschrauben)."], ans: 3 },
+  { lf: 2, text: "Welcher Kunststoff wird häufig für Stoßfängerabdeckungen verwendet, da er zäh und elastisch ist?", opts: ["EPDM/PP-Compound.", "Glas (ESG).", "Bakelit.", "Polystyrol (hart)."], ans: 0 },
+  { lf: 2, text: "Was ist beim Bohren von Edelstahl (V2A) zu beachten?", opts: ["Niedrige Schnittgeschwindigkeit und ausreichende Kühlung.", "Hohe Drehzahl, kein Druck.", "Es kann mit Holzbohrern gebohrt werden.", "Edelstahl kann nicht gebohrt werden."], ans: 0 },
+  { lf: 2, text: "Welche Funktion hat eine Unterlegscheibe primär?", opts: ["Sicherung gegen Losdrehen.", "Abdichtung gegen Öl.", "Vergrößerung der Kraftangriffsfläche zur Schonung der Bauteiloberfläche.", "Dekoration."], ans: 2 },
+  { lf: 2, text: "Was versteht man unter „Löten\" im Gegensatz zum „Schweißen\"?", opts: ["Löten ist immer fester als Schweißen.", "Beim Löten schmelzen die Grundwerkstoffe nicht.", "Schweißen benötigt kein Zusatzmetall.", "Es gibt keinen Unterschied."], ans: 1 },
+  { lf: 2, text: "Wie wird die Festigkeit von Kunststoff durch Glasfasern beeinflusst?", opts: ["Sie sinkt.", "Der Kunststoff wird flüssig.", "Die Farbe ändert sich zu Blau.", "Sie steigt erheblich (GFK)."], ans: 3 },
   { lf: 2, text: "Welcher Korrosionsschutz ist „aktiv\"?", opts: ["Lackierung.", "Opferanode (z. B. Zinkschicht).", "Kunststoffbeschichtung.", "Ölschicht."], ans: 1 },
-  { lf: 2, text: "Welches Werkzeug korrigiert ein beschädigtes Außengewinde?", opts: ["Gewindebohrer.", "Schneideisen.", "Senker.", "Dorn."], ans: 1 },
+  { lf: 2, text: "Welches Werkzeug korrigiert ein beschädigtes Außengewinde?", opts: ["Schneideisen.", "Gewindebohrer.", "Senker.", "Dorn."], ans: 0 },
   { lf: 3, text: "Eine Batterie hat eine Leerlaufspannung von 10,5 V. Wie ist dieser Zustand zu bewerten?", opts: ["Voll geladen.", "Normalzustand.", "Tiefentladen oder Zellenschluss.", "Die Batterie ist neu."], ans: 2 },
   { lf: 3, text: "An einem Widerstand von 4 Ohm liegt eine Spannung von 12 V an. Wie groß ist die Stromstärke?", opts: ["48 A.", "0,33 A.", "3 A.", "16 A."], ans: 2 },
-  { lf: 3, text: "Welche Farbe hat ein 10-Ampere-Sicherungseinsatz (Flachstiftsicherung) üblicherweise?", opts: ["Rot.", "Blau.", "Gelb.", "Braun."], ans: 0 },
-  { lf: 3, text: "Wofür wird eine Diode im Kfz-Bereich genutzt?", opts: ["Als elektrisches Rückschlagventil (Stromfluss nur in eine Richtung).", "Zum Speichern von Strom.", "Zum Erhöhen der Spannung.", "Als Glühlampe."], ans: 0 },
-  { lf: 3, text: "Wie hoch ist die Ladespannung eines herkömmlichen 12-V-Generators bei laufendem Motor etwa?", opts: ["12,0 V.", "13,8 V bis 14,8 V.", "24,0 V.", "5,0 V."], ans: 1 },
-  { lf: 3, text: "Was ist der Unterschied zwischen Gleichstrom (DC) und Wechselstrom (AC)?", opts: ["Bei DC ändert sich die Richtung ständig.", "Bei DC fließt der Strom konstant in eine Richtung.", "AC ist nur für Batterien.", "Es gibt keinen Unterschied."], ans: 1 },
-  { lf: 3, text: "Welches Kabel hat den geringsten Widerstand bei gleicher Länge?", opts: ["0,5 mm² Querschnitt.", "1,5 mm² Querschnitt.", "4,0 mm² Querschnitt.", "Alle haben den gleichen Widerstand."], ans: 2 },
-  { lf: 3, text: "Warum wird die Karosserie im Kfz als „Masse\" (Minuspol) verwendet?", opts: ["Um Kabel zu sparen.", "Damit das Fahrzeug schwerer wird.", "Zur Dekoration.", "Damit der Lack besser hält."], ans: 0 },
-  { lf: 3, text: "Was versteht man unter einem „Spannungsabfall\"?", opts: ["Das Herunterfallen einer Batterie.", "Die Verringerung der Spannung über einem Widerstand oder einer Leitung.", "Das Aufladen eines Kondensators.", "Eine defekte Sicherung."], ans: 1 },
-  { lf: 3, text: "Welches Bauteil im Generator wandelt den erzeugten Wechselstrom in Gleichstrom um?", opts: ["Regler.", "Gleichrichter (Diodenplatte).", "Kohlebürsten.", "Stator."], ans: 1 },
-  { lf: 3, text: "Was ist ein Kaltleiter (PTC)?", opts: ["Ein Widerstand, der bei Kälte besser leitet.", "Ein Widerstand, der bei Erwärmung seinen Widerstandswert erhöht.", "Eine Heizung für den Winter.", "Ein gefrorenes Kabel."], ans: 1 },
-  { lf: 3, text: "Wie viele Leitungen benötigt ein Standard-High-Speed-CAN-Bus zur Datenübertragung?", opts: ["Eine.", "Zwei (CAN-High und CAN-Low).", "Zehn.", "Keine (Funk)."], ans: 1 },
+  { lf: 3, text: "Welche Farbe hat ein 10-Ampere-Sicherungseinsatz (Flachstiftsicherung) üblicherweise?", opts: ["Blau.", "Rot.", "Gelb.", "Braun."], ans: 1 },
+  { lf: 3, text: "Wofür wird eine Diode im Kfz-Bereich genutzt?", opts: ["Zum Speichern von Strom.", "Als elektrisches Rückschlagventil (Stromfluss nur in eine Richtung).", "Zum Erhöhen der Spannung.", "Als Glühlampe."], ans: 1 },
+  { lf: 3, text: "Wie hoch ist die Ladespannung eines herkömmlichen 12-V-Generators bei laufendem Motor etwa?", opts: ["13,8 V bis 14,8 V.", "12,0 V.", "24,0 V.", "5,0 V."], ans: 0 },
+  { lf: 3, text: "Was ist der Unterschied zwischen Gleichstrom (DC) und Wechselstrom (AC)?", opts: ["Bei DC ändert sich die Richtung ständig.", "AC ist nur für Batterien.", "Es gibt keinen Unterschied.", "Bei DC fließt der Strom konstant in eine Richtung."], ans: 3 },
+  { lf: 3, text: "Welches Kabel hat den geringsten Widerstand bei gleicher Länge?", opts: ["4,0 mm² Querschnitt.", "0,5 mm² Querschnitt.", "1,5 mm² Querschnitt.", "Alle haben den gleichen Widerstand."], ans: 0 },
+  { lf: 3, text: "Warum wird die Karosserie im Kfz als „Masse\" (Minuspol) verwendet?", opts: ["Damit das Fahrzeug schwerer wird.", "Zur Dekoration.", "Damit der Lack besser hält.", "Um Kabel zu sparen."], ans: 3 },
+  { lf: 3, text: "Was versteht man unter einem „Spannungsabfall\"?", opts: ["Die Verringerung der Spannung über einem Widerstand oder einer Leitung.", "Das Herunterfallen einer Batterie.", "Das Aufladen eines Kondensators.", "Eine defekte Sicherung."], ans: 0 },
+  { lf: 3, text: "Welches Bauteil im Generator wandelt den erzeugten Wechselstrom in Gleichstrom um?", opts: ["Regler.", "Kohlebürsten.", "Stator.", "Gleichrichter (Diodenplatte)."], ans: 3 },
+  { lf: 3, text: "Was ist ein Kaltleiter (PTC)?", opts: ["Ein Widerstand, der bei Erwärmung seinen Widerstandswert erhöht.", "Ein Widerstand, der bei Kälte besser leitet.", "Eine Heizung für den Winter.", "Ein gefrorenes Kabel."], ans: 0 },
+  { lf: 3, text: "Wie viele Leitungen benötigt ein Standard-High-Speed-CAN-Bus zur Datenübertragung?", opts: ["Eine.", "Zehn.", "Zwei (CAN-High und CAN-Low).", "Keine (Funk)."], ans: 2 },
   { lf: 3, text: "Was ist beim Überbrücken (Starthilfe) zu beachten?", opts: ["Zuerst Minus an Plus anschließen.", "Die Gehäuse der Fahrzeuge dürfen sich nicht berühren.", "Der Motor des Spenderfahrzeugs muss aus sein.", "Es muss immer 24 V verwendet werden."], ans: 1 },
-  { lf: 3, text: "Eine Sicherung brennt sofort nach dem Ersetzen wieder durch. Was ist die Ursache?", opts: ["Die Batterie ist zu voll.", "Ein Kurzschluss gegen Masse im Stromkreis.", "Die Lampe ist zu hell.", "Der Schalter ist aus."], ans: 1 },
-  { lf: 3, text: "In welcher Einheit wird die Kapazität einer Starterbatterie angegeben?", opts: ["Wattstunden (Wh).", "Amperestunden (Ah).", "Voltampere (VA).", "Ohm pro Meter."], ans: 1 },
+  { lf: 3, text: "Eine Sicherung brennt sofort nach dem Ersetzen wieder durch. Was ist die Ursache?", opts: ["Die Batterie ist zu voll.", "Die Lampe ist zu hell.", "Ein Kurzschluss gegen Masse im Stromkreis.", "Der Schalter ist aus."], ans: 2 },
+  { lf: 3, text: "In welcher Einheit wird die Kapazität einer Starterbatterie angegeben?", opts: ["Wattstunden (Wh).", "Voltampere (VA).", "Amperestunden (Ah).", "Ohm pro Meter."], ans: 2 },
   { lf: 4, text: "Welche Komponente verhindert das Blockieren der Räder bei einer Vollbremsung?", opts: ["Bremskraftverstärker.", "ABS-Hydroaggregat.", "Handbremsseil.", "Zündschloss."], ans: 1 },
-  { lf: 4, text: "Welches Signal liefert ein induktiver Raddrehzahlsensor an das Steuergerät?", opts: ["Eine Gleichspannung von 12 V.", "Eine Wechselspannung, deren Frequenz und Amplitude mit der Drehzahl steigen.", "Einen konstanten Widerstand.", "Ein optisches Signal."], ans: 1 },
-  { lf: 4, text: "Was bedeutet „ESP\"?", opts: ["Extra-Saug-Pumpe.", "Elektronisches Stabilitäts-Programm.", "Ein-Speicher-Punkt.", "Euro-Service-Plan."], ans: 1 },
-  { lf: 4, text: "Welche Zusatzfunktion bietet das ESP gegenüber dem ABS?", opts: ["Es verhindert nur das Blockieren beim Bremsen.", "Es kann durch gezielten Bremseingriff an einzelnen Rädern das Fahrzeug stabilisieren (Gierratenregelung).", "Es erhöht die Motorleistung.", "Es wechselt die Gänge."], ans: 1 },
-  { lf: 4, text: "Ein Reifen hat die Kennung „91V\". Was bedeutet die Zahl 91?", opts: ["Höchstgeschwindigkeit 91 km/h.", "Tragfähigkeitsindex (Load Index).", "Breite in mm.", "Herstellungsjahr 1991."], ans: 1 },
-  { lf: 4, text: "Was bewirkt ein Bremskraftverstärker?", opts: ["Er erhöht die Bremskraft durch Motorkraft oder Vakuum, um die Pedalkraft des Fahrers zu verringern.", "Er macht die Bremsbeläge härter.", "Er kühlt die Bremsscheiben.", "Er verhindert das Quietschen."], ans: 0 },
-  { lf: 4, text: "Woher bezieht ein Dieselmotor meist das Vakuum für den Bremskraftverstärker?", opts: ["Aus dem Saugrohr (wie beim Benziner).", "Von einer separaten Vakuumpumpe.", "Aus dem Auspuff.", "Von der Lichtmaschine."], ans: 1 },
-  { lf: 4, text: "Was ist ein „Bremsfading\"?", opts: ["Das Quietschen der Bremse.", "Nachlassen der Bremswirkung durch Überhitzung.", "Das Aufleuchten der Bremslichter.", "Der Verschleiß der Reifen."], ans: 1 },
+  { lf: 4, text: "Welches Signal liefert ein induktiver Raddrehzahlsensor an das Steuergerät?", opts: ["Eine Wechselspannung, deren Frequenz und Amplitude mit der Drehzahl steigen.", "Eine Gleichspannung von 12 V.", "Einen konstanten Widerstand.", "Ein optisches Signal."], ans: 0 },
+  { lf: 4, text: "Was bedeutet „ESP\"?", opts: ["Elektronisches Stabilitäts-Programm.", "Extra-Saug-Pumpe.", "Ein-Speicher-Punkt.", "Euro-Service-Plan."], ans: 0 },
+  { lf: 4, text: "Welche Zusatzfunktion bietet das ESP gegenüber dem ABS?", opts: ["Es verhindert nur das Blockieren beim Bremsen.", "Es erhöht die Motorleistung.", "Es kann durch gezielten Bremseingriff an einzelnen Rädern das Fahrzeug stabilisieren (Gierratenregelung).", "Es wechselt die Gänge."], ans: 2 },
+  { lf: 4, text: "Ein Reifen hat die Kennung „91V\". Was bedeutet die Zahl 91?", opts: ["Höchstgeschwindigkeit 91 km/h.", "Breite in mm.", "Herstellungsjahr 1991.", "Tragfähigkeitsindex (Load Index)."], ans: 3 },
+  { lf: 4, text: "Was bewirkt ein Bremskraftverstärker?", opts: ["Er macht die Bremsbeläge härter.", "Er kühlt die Bremsscheiben.", "Er erhöht die Bremskraft durch Motorkraft oder Vakuum, um die Pedalkraft des Fahrers zu verringern.", "Er verhindert das Quietschen."], ans: 2 },
+  { lf: 4, text: "Woher bezieht ein Dieselmotor meist das Vakuum für den Bremskraftverstärker?", opts: ["Aus dem Saugrohr (wie beim Benziner).", "Aus dem Auspuff.", "Von einer separaten Vakuumpumpe.", "Von der Lichtmaschine."], ans: 2 },
+  { lf: 4, text: "Was ist ein „Bremsfading\"?", opts: ["Nachlassen der Bremswirkung durch Überhitzung.", "Das Quietschen der Bremse.", "Das Aufleuchten der Bremslichter.", "Der Verschleiß der Reifen."], ans: 0 },
   { lf: 4, text: "Warum darf Bremsflüssigkeit nicht auf den Lack gelangen?", opts: ["Weil sie den Lack zum Glänzen bringt.", "Weil sie den Lack chemisch angreift und ablöst.", "Weil sie sofort fest wird.", "Es besteht keine Gefahr."], ans: 1 },
-  { lf: 4, text: "Welche Aufgabe hat der Lenkwinkelsensor beim ESP?", opts: ["Er steuert das Radio über das Lenkrad.", "Er teilt dem Steuergerät den Fahrerwunsch bezüglich der Fahrtrichtung mit.", "Er misst die Profiltiefe.", "Er hupt bei Gefahr."], ans: 1 },
-  { lf: 4, text: "Warum ist Luft im Bremssystem gefährlich?", opts: ["Weil sie den Bremsweg verkürzt.", "Weil Luft komprimierbar ist und somit kein Bremsdruck aufgebaut werden kann.", "Weil sie die Bremsflüssigkeit kühlt.", "Es ist nicht gefährlich."], ans: 1 },
-  { lf: 4, text: "Was ist eine „Schwimmsattelbremse\"?", opts: ["Eine Bremse für Boote.", "Ein Bremssattel mit nur einem Kolben, der sich zum Kraftausgleich verschiebt.", "Eine Bremse, die im Ölbad läuft.", "Eine Bremse ohne Beläge."], ans: 1 },
-  { lf: 4, text: "Was ist das Kennzeichen von Xenon-Licht?", opts: ["Es hat einen Glühfaden.", "Es arbeitet mit einem Lichtbogen in einem Gasgemisch und benötigt ein Vorschaltgerät.", "Es ist immer gelb.", "Es verbraucht mehr Strom als H7."], ans: 1 },
-  { lf: 4, text: "Was passiert bei einem Ausfall des ABS-Systems?", opts: ["Das Fahrzeug kann nicht mehr gebremst werden.", "Die konventionelle Bremswirkung bleibt erhalten, aber die Räder können blockieren.", "Der Motor geht aus.", "Das Getriebe schaltet in den Leerlauf."], ans: 1 },
-  { lf: 4, text: "Welche Information gibt die DOT-Nummer auf dem Reifen an?", opts: ["Den maximalen Druck.", "Das Herstellungsdatum (Woche/Jahr).", "Den Namen des Designers.", "Die Farbe des Gummis."], ans: 1 },
-  { lf: 5, text: "Was passiert im 2. Takt (Verdichten) eines Viertakt-Ottomotors?", opts: ["Das Einlassventil ist offen.", "Beide Ventile sind geschlossen, der Kolben wandert nach OT.", "Die Zündkerze funkt am Anfang des Taktes.", "Das Abgas wird ausgestoßen."], ans: 1 },
-  { lf: 5, text: "Wie ist das Verdichtungsverhältnis ε definiert?", opts: ["Vh / Vc.", "(Vh + Vc) / Vc.", "Vc / Vh.", "Vh × Vc."], ans: 1 },
-  { lf: 5, text: "Welche Aufgabe hat der unterste Kolbenring?", opts: ["Abdichtung gegen den Verbrennungsdruck.", "Abstreifen des überschüssigen Öls von der Zylinderwand.", "Kühlung des Kolbenbodens.", "Befestigung des Kolbenbolzens."], ans: 1 },
-  { lf: 5, text: "Warum haben Ventile ein „Ventilspiel\" (bei mechanischem Ausgleich)?", opts: ["Damit sie lauter klappern.", "Um die Längenausdehnung bei Erwärmung auszugleichen, damit sie sicher schließen.", "Damit Öl durchfließen kann.", "Um Kraftstoff zu sparen."], ans: 1 },
-  { lf: 5, text: "Welches Bauteil wandelt die geradlinige Bewegung des Kolbens in eine Drehbewegung um?", opts: ["Nockenwelle.", "Kurbeltrieb (Pleuel und Kurbelwelle).", "Ventiltrieb.", "Turbolader."], ans: 1 },
-  { lf: 5, text: "Was ist die Aufgabe der Nockenwelle?", opts: ["Strom erzeugen.", "Die Ventile zeitrichtig öffnen.", "Den Öldruck regeln.", "Die Räder antreiben."], ans: 1 },
-  { lf: 5, text: "Was kennzeichnet einen Dieselmotor im Vergleich zum Ottomotor?", opts: ["Er hat Zündkerzen.", "Er ist ein Selbstzünder (hohe Verdichtung erhitzt die Luft).", "Er braucht kein Öl.", "Er läuft nur mit Gas."], ans: 1 },
+  { lf: 4, text: "Welche Aufgabe hat der Lenkwinkelsensor beim ESP?", opts: ["Er teilt dem Steuergerät den Fahrerwunsch bezüglich der Fahrtrichtung mit.", "Er steuert das Radio über das Lenkrad.", "Er misst die Profiltiefe.", "Er hupt bei Gefahr."], ans: 0 },
+  { lf: 4, text: "Warum ist Luft im Bremssystem gefährlich?", opts: ["Weil Luft komprimierbar ist und somit kein Bremsdruck aufgebaut werden kann.", "Weil sie den Bremsweg verkürzt.", "Weil sie die Bremsflüssigkeit kühlt.", "Es ist nicht gefährlich."], ans: 0 },
+  { lf: 4, text: "Was ist eine „Schwimmsattelbremse\"?", opts: ["Ein Bremssattel mit nur einem Kolben, der sich zum Kraftausgleich verschiebt.", "Eine Bremse für Boote.", "Eine Bremse, die im Ölbad läuft.", "Eine Bremse ohne Beläge."], ans: 0 },
+  { lf: 4, text: "Was ist das Kennzeichen von Xenon-Licht?", opts: ["Es hat einen Glühfaden.", "Es ist immer gelb.", "Es verbraucht mehr Strom als H7.", "Es arbeitet mit einem Lichtbogen in einem Gasgemisch und benötigt ein Vorschaltgerät."], ans: 3 },
+  { lf: 4, text: "Was passiert bei einem Ausfall des ABS-Systems?", opts: ["Das Fahrzeug kann nicht mehr gebremst werden.", "Der Motor geht aus.", "Die konventionelle Bremswirkung bleibt erhalten, aber die Räder können blockieren.", "Das Getriebe schaltet in den Leerlauf."], ans: 2 },
+  { lf: 4, text: "Welche Information gibt die DOT-Nummer auf dem Reifen an?", opts: ["Das Herstellungsdatum (Woche/Jahr).", "Den maximalen Druck.", "Den Namen des Designers.", "Die Farbe des Gummis."], ans: 0 },
+  { lf: 5, text: "Was passiert im 2. Takt (Verdichten) eines Viertakt-Ottomotors?", opts: ["Beide Ventile sind geschlossen, der Kolben wandert nach OT.", "Das Einlassventil ist offen.", "Die Zündkerze funkt am Anfang des Taktes.", "Das Abgas wird ausgestoßen."], ans: 0 },
+  { lf: 5, text: "Wie ist das Verdichtungsverhältnis ε definiert?", opts: ["Vh / Vc.", "Vc / Vh.", "(Vh + Vc) / Vc.", "Vh × Vc."], ans: 2 },
+  { lf: 5, text: "Welche Aufgabe hat der unterste Kolbenring?", opts: ["Abdichtung gegen den Verbrennungsdruck.", "Kühlung des Kolbenbodens.", "Befestigung des Kolbenbolzens.", "Abstreifen des überschüssigen Öls von der Zylinderwand."], ans: 3 },
+  { lf: 5, text: "Warum haben Ventile ein „Ventilspiel\" (bei mechanischem Ausgleich)?", opts: ["Um die Längenausdehnung bei Erwärmung auszugleichen, damit sie sicher schließen.", "Damit sie lauter klappern.", "Damit Öl durchfließen kann.", "Um Kraftstoff zu sparen."], ans: 0 },
+  { lf: 5, text: "Welches Bauteil wandelt die geradlinige Bewegung des Kolbens in eine Drehbewegung um?", opts: ["Nockenwelle.", "Ventiltrieb.", "Kurbeltrieb (Pleuel und Kurbelwelle).", "Turbolader."], ans: 2 },
+  { lf: 5, text: "Was ist die Aufgabe der Nockenwelle?", opts: ["Strom erzeugen.", "Den Öldruck regeln.", "Die Räder antreiben.", "Die Ventile zeitrichtig öffnen."], ans: 3 },
+  { lf: 5, text: "Was kennzeichnet einen Dieselmotor im Vergleich zum Ottomotor?", opts: ["Er ist ein Selbstzünder (hohe Verdichtung erhitzt die Luft).", "Er hat Zündkerzen.", "Er braucht kein Öl.", "Er läuft nur mit Gas."], ans: 0 },
   { lf: 5, text: "Welche Aufgabe hat das Thermostat im Kühlkreislauf?", opts: ["Es misst die Außentemperatur.", "Es regelt den Kühlmittelfluss zwischen kleinem und großem Kreislauf (Kühler).", "Es schaltet das Radio ein.", "Es heizt den Innenraum elektrisch."], ans: 1 },
-  { lf: 5, text: "Warum wird das Kühlsystem unter Druck gesetzt (ca. 1,2 bis 1,5 bar)?", opts: ["Damit die Schläuche platzen.", "Um den Siedepunkt des Kühlmittels auf über 100 °C zu erhöhen.", "Damit die Wasserpumpe schneller dreht.", "Um Gewicht zu sparen."], ans: 1 },
-  { lf: 5, text: "Was bedeutet „Ventilüberschneidung\"?", opts: ["Wenn sich zwei Ventile berühren.", "Ein Zeitraum im Ladungswechsel-OT, in dem Einlass- und Auslassventil gleichzeitig offen sind.", "Das Einstellen des Ventilspiels.", "Wenn der Motor rückwärts dreht."], ans: 1 },
+  { lf: 5, text: "Warum wird das Kühlsystem unter Druck gesetzt (ca. 1,2 bis 1,5 bar)?", opts: ["Damit die Schläuche platzen.", "Damit die Wasserpumpe schneller dreht.", "Um den Siedepunkt des Kühlmittels auf über 100 °C zu erhöhen.", "Um Gewicht zu sparen."], ans: 2 },
+  { lf: 5, text: "Was bedeutet „Ventilüberschneidung\"?", opts: ["Wenn sich zwei Ventile berühren.", "Das Einstellen des Ventilspiels.", "Ein Zeitraum im Ladungswechsel-OT, in dem Einlass- und Auslassventil gleichzeitig offen sind.", "Wenn der Motor rückwärts dreht."], ans: 2 },
   { lf: 5, text: "Worauf deutet weißer Qualm aus dem Auspuff hin (bei warmem Motor)?", opts: ["Zu viel Öl im Brennraum.", "Kühlmittel gelangt in den Brennraum (z. B. defekte Zylinderkopfdichtung).", "Zu viel Kraftstoff.", "Alles in Ordnung."], ans: 1 },
   { lf: 5, text: "In welchem Verhältnis dreht sich die Nockenwelle zur Kurbelwelle beim Viertaktmotor?", opts: ["1:1.", "1:2 (Nockenwelle dreht halb so schnell).", "2:1.", "1:4."], ans: 1 },
   { lf: 5, text: "Was misst man bei einer Druckverlustprüfung?", opts: ["Den Reifendruck.", "Wie viel Luft aus dem Brennraum entweicht und wo (Ventile, Kolbenringe).", "Die Menge des Kraftstoffs.", "Den Schalldruck des Auspuffs."], ans: 1 },
-  { lf: 5, text: "Was passiert, wenn der Zahnriemen reißt?", opts: ["Das Licht geht aus.", "Die Synchronisation zwischen Kurbel- und Nockenwelle geht verloren (Gefahr von Motorschaden durch Kollision).", "Das Auto rollt einfach aus ohne Schaden.", "Die Reifen blockieren."], ans: 1 },
-  { lf: 5, text: "Wie wird die Hubraumgröße eines Motors berechnet?", opts: ["Gewicht des Motors / 10.", "Zylinderquerschnittsfläche × Hub × Zylinderanzahl.", "Länge × Breite × Höhe.", "Tankinhalt / 4."], ans: 1 },
-  { lf: 5, text: "Was ist ein V-Motor?", opts: ["Ein Motor für Volkswagen.", "Ein Motor mit zwei Zylinderbänken in einem bestimmten Winkel zueinander.", "Ein Motor mit nur zwei Ventilen.", "Ein Motor, der nur im Vorwärtsgang fährt."], ans: 1 },
-  { lf: 6, text: "Was gibt die erste Ziffer einer neunstelligen europäischen Typnummer (ETN) auf einer Starterbatterie an?", opts: ["Die Nennkapazität in Ah", "Den Kälteprüfstrom in Ampere", "Die Nennspannung (z. B. 5 = 12 V)", "Das Herstellungsdatum der Batterie"], ans: 2 },
-  { lf: 6, text: "Ab welchem Messwert gilt der Ruhestrom (ÛRuhe) bei einem modernen Pkw laut technischer Dokumentation im Regelfall als zu hoch ('Stiller Verbraucher')?", opts: ["> 10 mA", "> 30 mA", "> 50 mA", "> 100 mA"], ans: 2 },
-  { lf: 6, text: "Wofür steht die Abkürzung 'AGM' bei Batterien, die in Fahrzeugen mit Start-Stopp-Systemen und Bremsrekuperation eingesetzt werden?", opts: ["Automotive Glass Metal", "Absorbent Glass Mat", "Advanced Gel Medium", "Accumulator Grid Mesh"], ans: 1 },
-  { lf: 6, text: "Zwischen welchen Klemmen wird die Generatorspannung unter Belastung üblicherweise mit einem Multimeter gemessen?", opts: ["Klemme B+ und Masse (B-)", "Klemme D+ und DF", "Klemme 15 und Klemme 30", "Klemme 50 und Masse"], ans: 0 },
-  { lf: 6, text: "Über welche Klemme wird das Startsteuersignal vom Zündanlassschalter zum Einrückrelais des Starters übertragen?", opts: ["Klemme 30", "Klemme 15", "Klemme 50", "Klemme 31"], ans: 2 },
+  { lf: 5, text: "Was passiert, wenn der Zahnriemen reißt?", opts: ["Die Synchronisation zwischen Kurbel- und Nockenwelle geht verloren (Gefahr von Motorschaden durch Kollision).", "Das Licht geht aus.", "Das Auto rollt einfach aus ohne Schaden.", "Die Reifen blockieren."], ans: 0 },
+  { lf: 5, text: "Wie wird die Hubraumgröße eines Motors berechnet?", opts: ["Zylinderquerschnittsfläche × Hub × Zylinderanzahl.", "Gewicht des Motors / 10.", "Länge × Breite × Höhe.", "Tankinhalt / 4."], ans: 0 },
+  { lf: 5, text: "Was ist ein V-Motor?", opts: ["Ein Motor für Volkswagen.", "Ein Motor mit nur zwei Ventilen.", "Ein Motor mit zwei Zylinderbänken in einem bestimmten Winkel zueinander.", "Ein Motor, der nur im Vorwärtsgang fährt."], ans: 2 },
+  { lf: 6, text: "Was gibt die erste Ziffer einer neunstelligen europäischen Typnummer (ETN) auf einer Starterbatterie an?", opts: ["Die Nennkapazität in Ah", "Die Nennspannung (z. B. 5 = 12 V)", "Den Kälteprüfstrom in Ampere", "Das Herstellungsdatum der Batterie"], ans: 1 },
+  { lf: 6, text: "Ab welchem Messwert gilt der Ruhestrom (ÛRuhe) bei einem modernen Pkw laut technischer Dokumentation im Regelfall als zu hoch ('Stiller Verbraucher')?", opts: ["> 10 mA", "> 30 mA", "> 100 mA", "> 50 mA"], ans: 3 },
+  { lf: 6, text: "Wofür steht die Abkürzung 'AGM' bei Batterien, die in Fahrzeugen mit Start-Stopp-Systemen und Bremsrekuperation eingesetzt werden?", opts: ["Absorbent Glass Mat", "Automotive Glass Metal", "Advanced Gel Medium", "Accumulator Grid Mesh"], ans: 0 },
+  { lf: 6, text: "Zwischen welchen Klemmen wird die Generatorspannung unter Belastung üblicherweise mit einem Multimeter gemessen?", opts: ["Klemme D+ und DF", "Klemme 15 und Klemme 30", "Klemme B+ und Masse (B-)", "Klemme 50 und Masse"], ans: 2 },
+  { lf: 6, text: "Über welche Klemme wird das Startsteuersignal vom Zündanlassschalter zum Einrückrelais des Starters übertragen?", opts: ["Klemme 30", "Klemme 15", "Klemme 31", "Klemme 50"], ans: 3 },
   { lf: 6, text: "Welche Funktion eines Multifunktionsreglers (MFR) verhindert einen plötzlichen Drehzahlabfall des Motors bei der Zuschaltung großer elektrischer Verbraucher?", opts: ["Load-Response-Start", "Load-Response-Fahrt (LRF)", "Batteriesensorik-Abgleich", "Vorerreger-Sperre"], ans: 1 },
-  { lf: 6, text: "Bei welcher Temperatur wird der Kälteprüfstrom einer Starterbatterie gemäß DIN/EN-Norm gemessen?", opts: ["0 °C", "-10 °C", "-18 °C", "-25 °C"], ans: 2 },
-  { lf: 6, text: "Wie hoch darf der Spannungsabfall in der Starterhauptleitung (Kl. 30) eines Pkw während des Startvorgangs maximal sein?", opts: ["0,1 V", "0,3 V", "0,5 V", "1,0 V"], ans: 2 },
+  { lf: 6, text: "Bei welcher Temperatur wird der Kälteprüfstrom einer Starterbatterie gemäß DIN/EN-Norm gemessen?", opts: ["0 °C", "-10 °C", "-25 °C", "-18 °C"], ans: 3 },
+  { lf: 6, text: "Wie hoch darf der Spannungsabfall in der Starterhauptleitung (Kl. 30) eines Pkw während des Startvorgangs maximal sein?", opts: ["0,1 V", "0,3 V", "1,0 V", "0,5 V"], ans: 3 },
   { lf: 6, text: "Welches Signal nutzt ein Multifunktionsregler (DFM-Anschluss), um dem Motorsteuergerät die aktuelle Auslastung des Generators mitzuteilen?", opts: ["Ein konstantes 12V-Signal", "Ein analoges Spannungssignal (0-5V)", "Ein pulsweitenmoduliertes Signal (PWM)", "Ein optisches Signal"], ans: 2 },
-  { lf: 6, text: "Was ist die Ursache für eine leuchtende Generatorkontrollleuchte bei laufendem Motor, wenn die Generatorspannung deutlich unter der Batteriespannung liegt?", opts: ["Ein Kurzschluss in der Batterie", "Eine Potentialdifferenz zwischen Klemme 15 und D+", "Ein zu hoher Ruhestrom im Bordnetz", "Eine defekte Sicherung der Instrumentenbeleuchtung"], ans: 1 }
+  { lf: 6, text: "Was ist die Ursache für eine leuchtende Generatorkontrollleuchte bei laufendem Motor, wenn die Generatorspannung deutlich unter der Batteriespannung liegt?", opts: ["Ein Kurzschluss in der Batterie", "Ein zu hoher Ruhestrom im Bordnetz", "Eine defekte Sicherung der Instrumentenbeleuchtung", "Eine Potentialdifferenz zwischen Klemme 15 und D+"], ans: 3 },
+  { lf: 1, text: "Welche persoenliche Schutzausruestung (PSA) ist beim Schleifen von Bremsbelaegen zwingend erforderlich?", opts: ["Gehoerschutz und Sicherheitsschuhe.", "Nur Arbeitshandschuhe.", "Atemschutzmaske (mind. FFP2) und Schutzbrille.", "Sonnenschutzbrille und Schuerze."], ans: 2 },
+  { lf: 1, text: "Welche Bedeutung hat ein Gefahrensymbol mit Flamme ueber einem Kreis (GHS03)?", opts: ["Giftig.", "Leicht entzuendlich.", "Aetzend.", "Brandfoerdernd (Oxidationsmittel)."], ans: 3 },
+  { lf: 1, text: "Wie oft muss eine Hebebuehne in der Kfz-Werkstatt gemaess DGUV geprueft werden?", opts: ["Jaehrlich durch eine befaehigte Person.", "Alle 5 Jahre durch den TUEV.", "Nur bei sichtbaren Schaeden.", "Nie, wenn sie neu ist."], ans: 0 },
+  { lf: 1, text: "Was beschreibt die Unfallverhuetungsvorschrift (UVV) im Kfz-Bereich?", opts: ["Sie enthaelt verbindliche Regeln zum Schutz vor Arbeitsunfaellen und Berufskrankheiten.", "Sie regelt die Preise fuer Ersatzteile.", "Sie beschreibt den Aufbau von Motoren.", "Sie regelt die Arbeitszeiten der Auszubildenden."], ans: 0 },
+  { lf: 1, text: "Was versteht man unter dem Substitutionsprinzip im Gefahrstoffrecht?", opts: ["Einen Mitarbeiter durch einen anderen ersetzen.", "Ein defektes Teil durch ein neues ersetzen.", "Gefaehrliche Stoffe durch weniger gefaehrliche ersetzen.", "Eine alte Norm durch eine neue ersetzen."], ans: 2 },
+  { lf: 1, text: "Welche Massnahme gehoert zur Sichtpruefung bei der Fahrzeugwartung?", opts: ["Kompressionstest am Motor.", "Auslesen der Fehlerspeicher.", "Visuelle Kontrolle von Bremsschlaeuchen auf Risse und Beschaedigungen.", "Messung des Reifendrucks."], ans: 2 },
+  { lf: 1, text: "Was muss vor dem Arbeiten unter einem aufgebockten Fahrzeug immer sichergestellt werden?", opts: ["Der Motor muss laufen.", "Die Handbremse muss geloest sein.", "Die Batterie muss abgeklemmt werden.", "Das Fahrzeug muss zusaetzlich mit Unterstellboecken gesichert sein."], ans: 3 },
+  { lf: 1, text: "Welches Dokument gibt Auskunft ueber die Gefahren und Schutzmassnahmen eines chemischen Produkts?", opts: ["Das Werkstatthandbuch.", "Der Lieferschein.", "Das Sicherheitsdatenblatt (SDB).", "Die Betriebsanleitung des Fahrzeugs."], ans: 2 },
+  { lf: 1, text: "Was ist beim Umgang mit Starterbatterien besonders zu beachten?", opts: ["Sie duerfen nur im Freien gelagert werden.", "Batteriesaeure ist ungefaehrlich.", "Beim Laden entsteht explosives Knallgas (Wasserstoff) - Funken und offene Flammen vermeiden.", "Die Pole duerfen kurzgeschlossen werden, um die Kapazitaet zu testen."], ans: 2 },
+  { lf: 1, text: "Welches Pruefmittel wird zur Messung der Bremsfluessigkeit auf Wassergehalt verwendet?", opts: ["Refraktometer.", "Bremsfluessigkeitstester (Siedepunktmessung).", "Manometer.", "Thermoelement."], ans: 1 },
+  { lf: 1, text: "Was versteht man unter einer Funktionspruefung im Gegensatz zur Sichtpruefung?", opts: ["Man prueft, ob das Bauteil seine vorgesehene Aufgabe korrekt erfuellt (z. B. Bremswirkung, Lichtfunktion).", "Man schaut sich das Bauteil nur an.", "Man misst nur den Widerstand.", "Man zerlegt das Bauteil komplett."], ans: 0 },
+  { lf: 1, text: "Wie wird Altoel in der Werkstatt korrekt entsorgt?", opts: ["Es wird in zugelassenen Sammelbehaeltern getrennt nach Kategorien gelagert und von einem Entsorgungsunternehmen abgeholt.", "Es wird in den Abfluss gegossen.", "Es wird verbrannt.", "Es wird mit dem Hausmuell entsorgt."], ans: 0 },
+  { lf: 1, text: "Was ist die Aufgabe einer Gefaehrdungsbeurteilung in der Werkstatt?", opts: ["Sie identifiziert Gefahren am Arbeitsplatz und legt Schutzmassnahmen fest.", "Sie dient der Berechnung des Stundenlohns.", "Sie listet alle Werkzeuge auf.", "Sie beschreibt die Kundenauftraege."], ans: 0 },
+  { lf: 1, text: "Welche Farbe hat ein Gebotszeichen nach DIN EN ISO 7010?", opts: ["Blau.", "Rot.", "Gelb.", "Gruen."], ans: 0 },
+  { lf: 1, text: "Was muss bei der Reifenmontage nach dem Radwechsel beachtet werden?", opts: ["Die Radschrauben muessen nach 50-100 km nachgezogen werden.", "Die Reifen muessen sofort aufgepumpt werden.", "Die Reifen muessen erst eingefahren werden.", "Nur Originalreifen duerfen verwendet werden."], ans: 0 },
+  { lf: 1, text: "Was ist der Zweck einer Abgasuntersuchung (AU)?", opts: ["Pruefung, ob die Abgaswerte die gesetzlichen Grenzwerte einhalten.", "Messung der Motorleistung.", "Pruefung des Kraftstoffverbrauchs.", "Kontrolle des Oelstands."], ans: 0 },
+  { lf: 1, text: "Welches Werkzeug eignet sich zur Pruefung der Reifenprofiltiefe?", opts: ["Messschieber.", "Mikrometer.", "Profiltiefenmesser.", "Winkelmesser."], ans: 2 },
+  { lf: 1, text: "Was passiert, wenn die gesetzliche Mindestprofiltiefe von 1,6 mm unterschritten wird?", opts: ["Das Fahrzeug verliert die Betriebserlaubnis und der Halter begeht eine Ordnungswidrigkeit.", "Der Reifen platzt sofort.", "Es hat keine Auswirkung.", "Nur die Versicherung zahlt weniger."], ans: 0 },
+  { lf: 1, text: "Welcher Feuerloescher ist fuer Braende an elektrischen Anlagen geeignet?", opts: ["Wasserloescher.", "Schaumloescher.", "Fettbrandloescher.", "CO2-Loescher (Kohlendioxid)."], ans: 3 },
+  { lf: 1, text: "Was ist beim Umgang mit Klimaanlagen-Kaeltemittel (R134a / R1234yf) zu beachten?", opts: ["Es muss mit einem zugelassenen Klimaservicegeraet abgesaugt und recycelt werden.", "Es darf frei in die Atmosphaere abgelassen werden.", "Es ist voellig ungefaehrlich.", "Es darf nur im Winter nachgefuellt werden."], ans: 0 },
+  { lf: 2, text: "Welche Schraubensicherung verhindert ein selbststaendiges Loesen durch Vibration am wirksamsten?", opts: ["Flache Unterlegscheibe.", "Zahnscheibe allein.", "Sicherungsdraht oder Sicherungsblech.", "Kontermutter ohne Anzugsmoment."], ans: 2 },
+  { lf: 2, text: "Was ist beim Loesen einer Verbindung mit Sechskantschrauben der Festigkeitsklasse 10.9 besonders zu beachten?", opts: ["Sie muessen immer ersetzt werden.", "Das vorgeschriebene Loesemoment darf nicht ueberschritten werden.", "Sie muessen vorher erhitzt werden.", "Sie werden grundsaetzlich kreuzweise geloest und das Drehmoment beim Wiedereinbau gemaess Herstellerangabe eingehalten."], ans: 3 },
+  { lf: 2, text: "Welche Eigenschaft unterscheidet eine metrische Feingewindeschraube von einer Regelgewindeschraube gleichen Durchmessers?", opts: ["Groesserer Kopf.", "Geringere Steigung (kleinerer Flankenwinkel), dadurch hoehere Klemmkraft.", "Anderes Material.", "Kuerzerer Schaft."], ans: 1 },
+  { lf: 2, text: "Warum werden Dehnschrauben (z. B. Zylinderkopfschrauben) in der Regel nach dem Loesen nicht wiederverwendet?", opts: ["Weil sie zu teuer sind.", "Weil sie rosten.", "Weil sie zu lang sind.", "Weil sie beim ersten Anzug plastisch verformt (gedehnt) werden und ihre Vorspannkraft nicht mehr gewaehrleisten."], ans: 3 },
+  { lf: 2, text: "Was ist ein Presssitz (Uebermasspassung)?", opts: ["Die Teile lassen sich leicht von Hand zusammenfuegen.", "Es ist eine Schraubverbindung.", "Das Aussenteil hat ein groesseres Istmass als das Innenteil - die Teile werden durch Kraft oder Temperaturunterschied gefuegt.", "Die Teile haben identische Masse."], ans: 2 },
+  { lf: 2, text: "Welches Verfahren eignet sich zum kraftschluessigen Verbinden von Blechen ohne Waermeeintrag?", opts: ["Clinchen (Durchsetzfuegen).", "Hartloeten.", "Gasschweissen.", "Schrumpfen."], ans: 0 },
+  { lf: 2, text: "Was beschreibt die Rockwell-Haertepruefung (HRC)?", opts: ["Die Zugfestigkeit eines Werkstoffs.", "Die Biegefestigkeit.", "Die Eindringtiefe eines Diamantkegels unter definierter Pruefkraft.", "Die Waermeleitfaehigkeit."], ans: 2 },
+  { lf: 2, text: "Warum ist beim Bohren in Aluminium eine hoehere Schnittgeschwindigkeit moeglich als bei Stahl?", opts: ["Aluminium ist magnetisch.", "Aluminium leitet keinen Strom.", "Aluminium ist schwerer.", "Aluminium hat eine geringere Festigkeit und Haerte, wodurch der Werkzeugverschleiss geringer ist."], ans: 3 },
+  { lf: 2, text: "Was versteht man unter Passungsrost?", opts: ["Rost durch Regen.", "Korrosion in der Kontaktflaeche zweier eng anliegender Teile durch Mikrobewegungen (Reibkorrosion).", "Rost nur an Passschrauben.", "Rost durch falsches Fett."], ans: 1 },
+  { lf: 2, text: "Welches Verfahren wird eingesetzt, um verzogene Karosserieteile ohne Materialabtrag zurueckzuformen?", opts: ["Fraesen.", "Schleifen.", "Richten (z. B. mit hydraulischer Richtbank).", "Bohren."], ans: 2 },
+  { lf: 2, text: "Was ist der Vorteil einer Blindnietverbindung gegenueber einer konventionellen Nietverbindung?", opts: ["Sie ist fester.", "Sie kann von nur einer Seite des Werkstuecks gesetzt werden.", "Sie ist loesbar.", "Sie benoetigt kein Werkzeug."], ans: 1 },
+  { lf: 2, text: "Welcher Kunststofftyp kann nach dem Aushaerten nicht mehr umgeformt werden?", opts: ["Duroplast (Duromer).", "Thermoplast.", "Elastomer.", "Silikon."], ans: 0 },
+  { lf: 2, text: "Was ist ein Vorteil des MIG/MAG-Schweissverfahrens im Kfz-Bereich?", opts: ["Es funktioniert ohne Schutzgas.", "Es erzeugt keine Waerme.", "Es funktioniert nur bei Aluminium.", "Hohe Schweissgeschwindigkeit und gute Automatisierbarkeit, geeignet fuer duenne Bleche."], ans: 3 },
+  { lf: 2, text: "Wie wird die Oberflaechenrauheit eines bearbeiteten Werkstuecks gemessen?", opts: ["Mit einer Wasserwaage.", "Mit einem Thermometer.", "Durch Wiegen.", "Mit einem Rauheitsmessgeraet (Tastschnittverfahren, Ra-Wert)."], ans: 3 },
+  { lf: 2, text: "Was ist die Funktion eines Stiftes (z. B. Zylinderstift, Kegelstift) in einer Baugruppe?", opts: ["Abdichtung.", "Kuehlung.", "Lagefixierung und/oder Drehmomentuebertragung zwischen zwei Bauteilen.", "Schmierung."], ans: 2 },
+  { lf: 2, text: "Welche Waermebehandlung erhoeht die Oberflaechenhaerte von Stahl, waehrend der Kern zaeh bleibt?", opts: ["Einsatzhaerten (Aufkohlen und Haerten).", "Gluehen.", "Anlassen.", "Normalgluehen."], ans: 0 },
+  { lf: 2, text: "Was bedeutet die Angabe M10 x 1,25 auf einer Schraube?", opts: ["Masse 10 kg.", "10 cm Laenge.", "10 Windungen pro Zoll.", "Metrisches Gewinde, 10 mm Nenndurchmesser, 1,25 mm Steigung (Feingewinde)."], ans: 3 },
+  { lf: 2, text: "Welches Pruefverfahren erkennt Risse in ferromagnetischen Bauteilen zerstoerungsfrei?", opts: ["Magnetpulverpruefung (MT).", "Zugversuch.", "Kerbschlagbiegeversuch.", "Haertepruefung."], ans: 0 },
+  { lf: 2, text: "Warum muessen Schrauben an sicherheitsrelevanten Bauteilen (z. B. Fahrwerk) immer mit dem vorgeschriebenen Drehmoment angezogen werden?", opts: ["Damit sie sich leichter loesen lassen.", "Um die definierte Vorspannkraft zu erzeugen, die fuer sichere Klemmkraft und Betriebsfestigkeit sorgt.", "Damit sie schoener aussehen.", "Es ist nur eine Empfehlung."], ans: 1 },
+  { lf: 2, text: "Was passiert beim Vergueten von Stahl?", opts: ["Der Stahl wird weicher.", "Er wird geschmolzen.", "Er wird mit Zink beschichtet.", "Er wird gehaertet und anschliessend bei erhoehter Temperatur angelassen, um hohe Festigkeit bei gleichzeitiger Zaehigkeit zu erreichen."], ans: 3 },
+  { lf: 3, text: "Welche Funktion hat ein Relais in der Kfz-Elektrik?", opts: ["Es speichert Strom.", "Es erzeugt Wechselstrom.", "Es schaltet mit einem kleinen Steuerstrom einen grossen Laststrom.", "Es misst die Spannung."], ans: 2 },
+  { lf: 3, text: "Was passiert bei einer Reihenschaltung von zwei gleichen Widerstaenden (je 10 Ohm)?", opts: ["Der Gesamtwiderstand verdoppelt sich auf 20 Ohm.", "Der Gesamtwiderstand halbiert sich auf 5 Ohm.", "Der Gesamtwiderstand bleibt bei 10 Ohm.", "Es fliesst kein Strom."], ans: 0 },
+  { lf: 3, text: "Was ist die Funktion des Reglers im Generator (Lichtmaschine)?", opts: ["Er erzeugt den Strom.", "Er begrenzt die Ladespannung auf den Sollwert (ca. 14,0-14,8 V), um die Batterie zu schuetzen.", "Er kuehlt die Wicklungen.", "Er dreht den Rotor."], ans: 1 },
+  { lf: 3, text: "Was ist ein Massefehler in der Kfz-Elektrik?", opts: ["Zu viel Masse am Fahrzeug.", "Eine fehlerhafte oder unterbrochene Verbindung zum Minuspol (Karosserie), die zu Fehlfunktionen fuehrt.", "Ein zu schweres Kabel.", "Ein defekter Zuendschluessel."], ans: 1 },
+  { lf: 3, text: "Welches Messgeraet wird verwendet, um den Ruhestrom eines Fahrzeugs zu messen?", opts: ["Voltmeter parallel zur Batterie.", "Amperemeter in Reihe zwischen Batterie-Minuspol und Massekabel.", "Oszilloskop am Zuendkabel.", "Manometer am Auspuff."], ans: 1 },
+  { lf: 3, text: "Was ist der Unterschied zwischen einem NTC- und einem PTC-Widerstand?", opts: ["NTC: Widerstand sinkt bei steigender Temperatur. PTC: Widerstand steigt bei steigender Temperatur.", "Beide verhalten sich gleich.", "NTC ist nur fuer Gleichstrom, PTC nur fuer Wechselstrom.", "NTC ist groesser als PTC."], ans: 0 },
+  { lf: 3, text: "Wie hoch ist die Ruhespannung einer voll geladenen 12-V-Starterbatterie?", opts: ["Genau 12,0 V.", "Ca. 14,4 V.", "Ca. 11,0 V.", "Ca. 12,6 V bis 12,8 V."], ans: 3 },
+  { lf: 3, text: "Was bedeutet die Klemmenbezeichnung 15 im Kfz-Bordnetz?", opts: ["Dauerplus (Kl. 30).", "Starterstrom.", "Masse.", "Zuendungsplus - Spannung liegt an, wenn die Zuendung eingeschaltet ist."], ans: 3 },
+  { lf: 3, text: "Welche Aufgabe hat eine Freilaufdiode parallel zu einer Relaisspule?", opts: ["Sie schuetzt das Steuergeraet vor der Induktionsspannung beim Abschalten der Spule.", "Sie verstaerkt den Strom.", "Sie leuchtet bei Defekt.", "Sie erzeugt Waerme."], ans: 0 },
+  { lf: 3, text: "Was versteht man unter Multiplexing (z. B. CAN-Bus) im Fahrzeug?", opts: ["Das gleichzeitige Abspielen mehrerer Radiosender.", "Das Duplizieren von Steuergeraeten.", "Die Verdopplung der Batteriespannung.", "Die Uebertragung vieler Informationen ueber wenige Leitungen mithilfe eines digitalen Bussystems."], ans: 3 },
+  { lf: 3, text: "Welche Pruefung wird an einem CAN-Bus-System durchgefuehrt, wenn ein Kommunikationsfehler vermutet wird?", opts: ["Reifendruckpruefung.", "Oelstandspruefung.", "Sichtpruefung der Reifen.", "Messung der Busruhe-Spannung (ca. 2,5 V) und des Differenzsignals mit dem Oszilloskop."], ans: 3 },
+  { lf: 3, text: "Warum ist es wichtig, beim Abklemmen der Batterie zuerst den Minuspol zu loesen?", opts: ["Damit die Batterie schneller entlaedt.", "Um einen Kurzschluss ueber den Schraubenschluessel zur Karosserie (Masse) zu vermeiden.", "Die Reihenfolge ist egal.", "Damit die Uhr nicht zurueckgesetzt wird."], ans: 1 },
+  { lf: 3, text: "Was ist die Einheit der elektrischen Leistung?", opts: ["Ampere (A).", "Ohm (Ohm).", "Farad (F).", "Watt (W)."], ans: 3 },
+  { lf: 3, text: "Welche Formel beschreibt die elektrische Leistung?", opts: ["P = U / I.", "P = I / R.", "P = R x U.", "P = U x I."], ans: 3 },
+  { lf: 3, text: "Was ist ein Optokoppler und wofuer wird er eingesetzt?", opts: ["Ein optisches Zoomobjektiv.", "Ein Bauteil zur galvanischen Trennung zweier Stromkreise mittels Licht (LED und Fototransistor).", "Ein Spiegel im Scheinwerfer.", "Ein Kabel mit Lichtleiter."], ans: 1 },
+  { lf: 3, text: "Welche Farbe hat ueblicherweise das CAN-High-Kabel im Fahrzeug?", opts: ["Schwarz.", "Gelb-Gruen.", "Weiss.", "Orange."], ans: 3 },
+  { lf: 3, text: "Was bewirkt ein Abschlusswiderstand (120 Ohm) am CAN-Bus?", opts: ["Er erhoeht die Datenrate.", "Er speichert Daten.", "Er verstaerkt das Signal.", "Er verhindert Signalreflexionen am Leitungsende."], ans: 3 },
+  { lf: 3, text: "Wie berechnet man den Gesamtwiderstand zweier parallelgeschalteter Widerstaende (R1 und R2)?", opts: ["R_ges = (R1 x R2) / (R1 + R2).", "R_ges = R1 + R2.", "R_ges = R1 - R2.", "R_ges = R1 / R2."], ans: 0 },
+  { lf: 3, text: "Was ist die Aufgabe einer Sicherung im Kfz-Bordnetz?", opts: ["Sie erhoeht die Spannung.", "Sie schuetzt die Leitung vor Ueberstrom und damit vor Brand.", "Sie speichert Energie.", "Sie regelt die Ladespannung."], ans: 1 },
+  { lf: 3, text: "Wie wird ein Leitungsquerschnitt fuer eine bestimmte Stromstaerke und Leitungslaenge berechnet?", opts: ["Nach Gefuehl.", "Mit der Formel A = (2 x L x I) / (kappa x U_v), wobei U_v der zul. Spannungsabfall ist.", "Es gibt keine Formel dafuer.", "Nur der Hersteller kann das berechnen."], ans: 1 },
+  { lf: 4, text: "Was misst ein Gierratensensor (Drehratensensor) im ESP-System?", opts: ["Die Geschwindigkeit des Fahrzeugs.", "Die Drehbewegung (Rotation) des Fahrzeugs um seine Hochachse.", "Den Reifendruck.", "Die Motortemperatur."], ans: 1 },
+  { lf: 4, text: "Was bedeutet EBV im Bremssystem?", opts: ["Extra-Brems-Ventil.", "Elektrische Batterie-Versorgung.", "Elektronische Bremskraftverteilung - verteilt die Bremskraft lastabhaengig auf Vorder- und Hinterachse.", "Ein Bremsfluessigkeitstyp."], ans: 2 },
+  { lf: 4, text: "Warum muss nach dem Wechsel von Bremsbelaegen das Bremspedal mehrfach betaetigt werden?", opts: ["Um die Bremsfluessigkeit zu erwaermen.", "Um die Kolben an die neuen Belaege heranzufahren und den Leerweg zu beseitigen.", "Um den ABS-Sensor zu kalibrieren.", "Damit der Motor besser startet."], ans: 1 },
+  { lf: 4, text: "Was ist die Aufgabe eines Querbeschleunigungssensors im ESP?", opts: ["Er misst die Laengsbeschleunigung.", "Er zaehlt die Radumdrehungen.", "Er erfasst die seitliche Beschleunigung (Fliehkraft) bei Kurvenfahrt.", "Er steuert das Getriebe."], ans: 2 },
+  { lf: 4, text: "Welche Reifenkennung gibt die zulaessige Hoechstgeschwindigkeit an?", opts: ["Der Tragfaehigkeitsindex.", "Die Reifenbreite.", "Der Geschwindigkeitsindex (z. B. V = bis 240 km/h).", "Die Felgenbezeichnung."], ans: 2 },
+  { lf: 4, text: "Was passiert bei einem Defekt des Lenkwinkelsensors?", opts: ["Die Lenkung blockiert.", "Die Scheinwerfer fallen aus.", "Der Motor geht aus.", "Das ESP kann den Fahrerwunsch nicht mehr mit dem tatsaechlichen Fahrzustand vergleichen und wird deaktiviert."], ans: 3 },
+  { lf: 4, text: "Was ist die Mindestprofiltiefe fuer Sommerreifen in Deutschland (gesetzlich)?", opts: ["3,0 mm.", "4,0 mm.", "1,6 mm.", "0,5 mm."], ans: 2 },
+  { lf: 4, text: "Welche Funktion hat die ASR (Antriebsschlupfregelung)?", opts: ["Sie verhindert das Blockieren der Raeder beim Bremsen.", "Sie steuert die Federung.", "Sie regelt die Innenraumtemperatur.", "Sie verhindert das Durchdrehen der Antriebsraeder beim Beschleunigen."], ans: 3 },
+  { lf: 4, text: "Was beschreibt der Lenkrollhalbmesser in der Fahrwerkgeometrie?", opts: ["Den Abstand zwischen Lenkachse und Reifenaufstandspunkt in der Radmitte.", "Die Laenge des Lenkrads.", "Den Reifenumfang.", "Die Spurbreite."], ans: 0 },
+  { lf: 4, text: "Welcher DOT-Wert der Bremsfluessigkeit gibt den Nass-Siedepunkt an?", opts: ["DOT 3: mind. 140 Grad C, DOT 4: mind. 155 Grad C, DOT 5.1: mind. 180 Grad C.", "Alle DOT-Klassen haben denselben Siedepunkt.", "DOT 5 ist immer die beste Wahl.", "Der Nass-Siedepunkt spielt keine Rolle."], ans: 0 },
+  { lf: 4, text: "Was ist die Aufgabe der Nachlaufstrecke (Nachlauf) am Vorderrad?", opts: ["Sie erhoeht den Reifenverschleiss.", "Sie sorgt fuer Geradeauslaufstabilitaet und Rueckstellung der Lenkung.", "Sie reduziert die Bremswirkung.", "Sie beeinflusst die Motorleistung."], ans: 1 },
+  { lf: 4, text: "Was geschieht, wenn die Bremsfluessigkeit ihren Siedepunkt erreicht?", opts: ["Die Bremswirkung verbessert sich.", "Die Bremsfluessigkeit wird fester.", "Nichts Besonderes passiert.", "Es bilden sich kompressible Dampfblasen - die Bremswirkung laesst stark nach (Vapor Lock)."], ans: 3 },
+  { lf: 4, text: "Was versteht man unter dem Sturz (Camber) eines Rades?", opts: ["Die Neigung des Rades zur Senkrechten bei Betrachtung von vorne (positiv oder negativ).", "Die Neigung des Rades zur Fahrzeuglaengsachse.", "Den Abstand der Raeder zueinander.", "Die Drehrichtung des Rades."], ans: 0 },
+  { lf: 4, text: "Welche Sensoren benoetigt ein ABS-System mindestens?", opts: ["Nur einen Drehzahlsensor an der Hinterachse.", "Nur einen Drucksensor.", "Nur den Lenkwinkelsensor.", "Je einen Raddrehzahlsensor an jedem Rad."], ans: 3 },
+  { lf: 4, text: "Was bedeutet das Reifenkuerzel 205/55 R16?", opts: ["205 mm Felgendurchmesser, 55 cm Breite, 16 Zoll Querschnitt.", "205 mm Reifenbreite, 55 Prozent Querschnittsverhaeltnis (Hoehe zu Breite), Radialreifen, 16 Zoll Felgendurchmesser.", "205 PS, 55 Nm, 16 Gaenge.", "Keine genormte Bedeutung."], ans: 1 },
+  { lf: 4, text: "Was ist eine Trommelbremse und wo wird sie heute noch eingesetzt?", opts: ["Vor allem als Hinterradbremse bei kleineren Fahrzeugen - die Bremsbacken druecken von innen gegen die Trommel.", "An der Vorderachse aller Pkw.", "Nur bei Lkw.", "Sie wird nicht mehr verwendet."], ans: 0 },
+  { lf: 4, text: "Warum duerfen Reifen mit unterschiedlichem Profil nicht auf derselben Achse montiert werden?", opts: ["Weil sie verschieden aussehen.", "Weil der TUEV es nur empfiehlt.", "Weil die Felgen nicht passen.", "Weil unterschiedliche Profile zu verschiedenen Grip-Niveaus fuehren, was das Fahrverhalten gefaehrlich beeinflusst."], ans: 3 },
+  { lf: 4, text: "Was versteht man unter Spur (Vorspur/Nachspur) bei der Achsvermessung?", opts: ["Den Abstand zwischen Vorder- und Hinterachse.", "Die Farbe der Radkappen.", "Die Hoehe des Fahrzeugs.", "Die Differenz der Abstande zwischen den Raendern der Raeder einer Achse vorne und hinten."], ans: 3 },
+  { lf: 4, text: "Was ist die Aufgabe eines Bremssattels bei einer Scheibenbremse?", opts: ["Er nimmt die Bremsbelaege auf und presst sie durch hydraulischen Druck gegen die Bremsscheibe.", "Er kuehlt die Bremsscheibe.", "Er haelt das Rad fest.", "Er erzeugt den Bremsdruck."], ans: 0 },
+  { lf: 4, text: "Was ist der Unterschied zwischen einer Einkolben-Schwimmsattel- und einer Festsattelbremse?", opts: ["Es gibt keinen Unterschied.", "Schwimmsattel: ein Kolben, Sattel verschiebt sich. Festsattel: Kolben auf beiden Seiten, Sattel ist fest.", "Festsattel hat keine Belaege.", "Schwimmsattel ist schwerer."], ans: 1 },
+  { lf: 5, text: "Was bewirkt ein Turbolader am Motor?", opts: ["Er kuehlt das Motoroel.", "Er reduziert den Oeldruck.", "Er erzeugt Strom fuer die Zuendung.", "Er erhoeht die Luftmasse im Brennraum durch Verdichtung der Ansaugluft mittels Abgasenergie, was mehr Leistung ermoeglicht."], ans: 3 },
+  { lf: 5, text: "Was ist die Aufgabe eines Ladeluftkuehlers?", opts: ["Er kuehlt das Motoroel.", "Er kuehlt das Kuehlwasser.", "Er kuehlt die vom Turbolader verdichtete (erwaermte) Luft ab, um deren Dichte zu erhoehen und die Fuellung zu verbessern.", "Er kuehlt die Abgase."], ans: 2 },
+  { lf: 5, text: "Was passiert bei einem klopfenden Verbrennung im Ottomotor?", opts: ["Der Motor laeuft ruhiger.", "Die Leistung steigt.", "Der Kraftstoffverbrauch sinkt.", "Das Gemisch entzuendet sich unkontrolliert vor dem Zuendzeitpunkt (Selbstzuendung), was zu Bauteilschaeden fuehren kann."], ans: 3 },
+  { lf: 5, text: "Was ist die Aufgabe des Schwungrads (Zweimassenschwungrad)?", opts: ["Es gleicht Drehungleichfoermigkeiten des Motors aus und uebertraegt das Drehmoment zur Kupplung.", "Es erzeugt Strom.", "Es kuehlt den Motor.", "Es filtert das Motoroel."], ans: 0 },
+  { lf: 5, text: "Welche Aufgabe hat die Lambdasonde im Abgassystem?", opts: ["Sie misst den Restsauerstoffgehalt im Abgas, um das Gemisch (Luft-Kraftstoff-Verhaeltnis) zu regeln.", "Sie misst den Abgasdruck.", "Sie filtert Russpartikel.", "Sie kuehlt den Katalysator."], ans: 0 },
+  { lf: 5, text: "Was versteht man unter dem stoechiometrischen Luftverhaeltnis (Lambda = 1)?", opts: ["Zu viel Luft im Gemisch.", "Zu wenig Luft.", "Das exakte Verhaeltnis von Luft zu Kraftstoff fuer eine vollstaendige Verbrennung (ca. 14,7 : 1 bei Benzin).", "Nur bei Dieselmotoren relevant."], ans: 2 },
+  { lf: 5, text: "Was ist die Aufgabe eines Katalysators?", opts: ["Er wandelt schaedliche Abgase (CO, HC, NOx) in weniger schaedliche Stoffe (CO2, H2O, N2) um.", "Er erhoeht die Motorleistung.", "Er filtert den Kraftstoff.", "Er daempft das Motorgeraeusch."], ans: 0 },
+  { lf: 5, text: "Was ist der Unterschied zwischen einem Saugmotor und einem aufgeladenen Motor?", opts: ["Der Saugmotor hat mehr Leistung.", "Es gibt keinen Unterschied.", "Aufgeladene Motoren haben keine Abgase.", "Der Saugmotor saugt die Luft nur durch den Unterdruck im Zylinder an, der aufgeladene Motor presst zusaetzlich Luft hinein (Turbo/Kompressor)."], ans: 3 },
+  { lf: 5, text: "Worauf deutet blauer Rauch aus dem Auspuff hin?", opts: ["Zu viel Kraftstoff.", "Motoroel gelangt in den Brennraum und verbrennt dort (z. B. verschlissene Kolbenringe oder Ventilschaftdichtungen).", "Kuehlmittel im Brennraum.", "Normale Verbrennung."], ans: 1 },
+  { lf: 5, text: "Welche Aufgabe hat die Oelpumpe im Motor?", opts: ["Sie foerdert Kraftstoff.", "Sie pumpt Kuehlmittel.", "Sie saugt Motoroel aus der Oelwanne und drueckt es unter Druck zu den Schmierstellen (Lager, Nockenwelle etc.).", "Sie erzeugt Vakuum."], ans: 2 },
+  { lf: 5, text: "Was versteht man unter Common-Rail beim Dieselmotor?", opts: ["Ein Einspritzsystem mit gemeinsamer Hochdruck-Kraftstoffleiste (Rail), aus der alle Injektoren versorgt werden.", "Eine gemeinsame Abgasleitung.", "Eine besondere Zylinderkopfform.", "Ein Kuehlsystem."], ans: 0 },
+  { lf: 5, text: "Was misst ein Klopfsensor?", opts: ["Die Motortemperatur.", "Koerperschallschwingungen am Motorblock, die auf klopfende Verbrennung hindeuten.", "Den Oeldruck.", "Die Abgastemperatur."], ans: 1 },
+  { lf: 5, text: "Was ist die Funktion des AGR-Ventils (Abgasrueckfuehrung)?", opts: ["Es leitet frische Luft in den Auspuff.", "Es erhoeht die Motorleistung.", "Es filtert den Kraftstoff.", "Es fuehrt einen Teil der Abgase zurueck in den Ansaugtrakt, um die Verbrennungstemperatur zu senken und NOx-Emissionen zu reduzieren."], ans: 3 },
+  { lf: 5, text: "Welches Bauteil verhindert, dass Motoroel in den Brennraum gelangt?", opts: ["Die Kolbenringe (Kompressionsringe und Oelabstreifring) sowie die Ventilschaftdichtungen.", "Die Zylinderkopfdichtung allein.", "Der Oelfilter.", "Der Turbolader."], ans: 0 },
+  { lf: 5, text: "Was ist die Aufgabe eines Partikelfilters (DPF/OPF)?", opts: ["Er filtert das Motoroel.", "Er faengt Russpartikel aus dem Abgas auf und verbrennt sie bei der Regeneration.", "Er filtert den Kraftstoff.", "Er kuehlt das Abgas."], ans: 1 },
+  { lf: 5, text: "Welche Funktion hat ein Thermostatventil im Kuehlsystem?", opts: ["Es regelt den Oeldruck.", "Es schaltet den Luefter.", "Es haelt das Kuehlmittel im kleinen Kreislauf, bis die Betriebstemperatur erreicht ist, und oeffnet dann den Weg zum Kuehler.", "Es misst die Aussentemperatur."], ans: 2 },
+  { lf: 5, text: "Warum ist das Verdichtungsverhaeltnis beim Diesel hoeher als beim Otto?", opts: ["Das Verhaeltnis von Tankinhalt zu Hubraum.", "Es ist beim Otto hoeher.", "Es hat keine Bedeutung.", "Beim Diesel muss die Luft so stark verdichtet werden, dass sie sich auf ueber 600 Grad C erhitzt (Selbstzuendung)."], ans: 3 },
+  { lf: 5, text: "Was bewirkt eine variable Ventilsteuerung (z. B. VANOS, VTEC)?", opts: ["Sie macht den Motor lauter.", "Sie erhoeht den Oeldruck.", "Sie passt die Steuerzeiten der Ventile an den aktuellen Betriebspunkt an, um Leistung, Verbrauch und Emissionen zu optimieren.", "Sie kuehlt die Ventile."], ans: 2 },
+  { lf: 5, text: "Wie funktioniert eine Benzin-Direkteinspritzung im Vergleich zur Saugrohreinspritzung?", opts: ["Der Kraftstoff wird in den Auspuff eingespritzt.", "Es gibt keinen Unterschied.", "Die Direkteinspritzung nutzt weniger Druck.", "Bei der Direkteinspritzung wird der Kraftstoff unter hohem Druck direkt in den Brennraum eingespritzt, nicht ins Saugrohr."], ans: 3 },
+  { lf: 5, text: "Was ist die Aufgabe der Kurbelgehaeuse-Entlueftung?", opts: ["Sie kuehlt den Motor.", "Sie filtert das Oel.", "Sie fuehrt Blow-by-Gase aus dem Kurbelgehaeuse zurueck in den Ansaugtrakt, um Emissionen zu reduzieren und Ueberdruck zu vermeiden.", "Sie erzeugt Vakuum fuer die Bremse."], ans: 2 },
+  { lf: 6, text: "Welche Aufgabe hat der Freilauf (Ritzelfreilauf) im Starter?", opts: ["Er schaltet die Beleuchtung ein.", "Er regelt die Ladespannung.", "Er kuehlt den Anlasser.", "Er verhindert, dass der Starter vom laufenden Motor mitgedreht und beschaedigt wird."], ans: 3 },
+  { lf: 6, text: "Was ist ein Schleifringlaeufer-Generator und welchen Vorteil hat er?", opts: ["Ein Generator ohne bewegliche Teile.", "Ein Generator, bei dem der Erregerstrom ueber Schleifringe und Kohlebuersten zum Rotor gefuehrt wird - ermoeglicht Spannungsregelung ueber das Erregerfeld.", "Ein Generator, der nur bei Stillstand funktioniert.", "Ein handbetriebener Generator."], ans: 1 },
+  { lf: 6, text: "Was versteht man unter Vorgluehen beim Dieselmotor?", opts: ["Das Aufheizen der Gluehkerzen im Brennraum, um bei kaltem Motor die Selbstzuendung des Diesel-Luft-Gemischs zu unterstuetzen.", "Das Erwaermen des Motoroels.", "Das Vorwaermen des Kuehlwassers.", "Das Laden der Batterie."], ans: 0 },
+  { lf: 6, text: "Was passiert, wenn ein Keilrippenriemen zu wenig Spannung hat?", opts: ["Der Riemen rutscht durch - Generator, Wasserpumpe und Klimakompressor werden nicht ausreichend angetrieben (Quietschgeraeusch, Ladungsmangel).", "Der Motor laeuft schneller.", "Das Fahrzeug bremst automatisch.", "Nichts, der Riemen funktioniert trotzdem."], ans: 0 },
+  { lf: 6, text: "Was bedeutet die Klemmenbezeichnung 30 im Kfz-Bordnetz?", opts: ["Masse (Minuspol).", "Zuendungsplus.", "Starterstrom.", "Dauerplus direkt von der Batterie (vor dem Zuendschloss)."], ans: 3 },
+  { lf: 6, text: "Welche Pruefung zeigt, ob die Kohlebuersten eines Generators verschlissen sind?", opts: ["Messung der Buerstenlaenge (Verschleissgrenze beachten) und Pruefung der Schleifringoberflaeche.", "Messung der Batteriespannung.", "Sichtpruefung der Reifen.", "Messung des Oeldrucks."], ans: 0 },
+  { lf: 6, text: "Was ist die Aufgabe des Einrueckrelais (Magnetschalter) am Starter?", opts: ["Es steuert die Scheibenwischer.", "Es regelt die Ladespannung.", "Es schiebt das Starterritzel in den Zahnkranz des Schwungrads und schliesst gleichzeitig den Hauptstromkontakt.", "Es schaltet das Licht ein."], ans: 2 },
+  { lf: 6, text: "Warum ist bei modernen Fahrzeugen ein erhoehter Ruhestrom-Abschaltvorgang (Sleep-Mode) wichtig?", opts: ["Damit die Steuergeraete nach dem Abstellen in einen Energiesparmodus wechseln und die Batterie nicht entladen.", "Damit das Radio schneller startet.", "Damit der Motor waermer wird.", "Damit die Reifen geschont werden."], ans: 0 },
+  { lf: 6, text: "Was ist eine EFB-Batterie (Enhanced Flooded Battery)?", opts: ["Eine verbesserte Nassbatterie mit verstaerkten Platten, die fuer Fahrzeuge mit einfachen Start-Stopp-Systemen geeignet ist.", "Eine Trockenbatterie.", "Eine Lithium-Ionen-Batterie.", "Eine Batterie ohne Saeure."], ans: 0 },
+  { lf: 6, text: "Was versteht man unter Rekuperation im Bordnetz moderner Fahrzeuge?", opts: ["Die Rueckgewinnung von Bremsenergie durch erhoehte Generatorspannung beim Bremsen/Schiebebetrieb.", "Das Laden der Batterie durch die Steckdose.", "Das Entladen der Batterie.", "Die Kuehlung des Generators."], ans: 0 },
+  { lf: 6, text: "Welche Spannung liegt an Klemme D+ des Generators bei laufendem Motor an?", opts: ["0 V.", "Ca. halbe Generatorspannung (Kontrolllampe erlischt, da Potentialdifferenz = 0).", "24 V.", "5 V."], ans: 1 },
+  { lf: 6, text: "Was ist die Aufgabe der Erregerwicklung im Generator?", opts: ["Sie erzeugt den Fahrstrom direkt.", "Sie kuehlt den Generator.", "Sie baut das Magnetfeld auf, das fuer die Stromerzeugung in der Statorwicklung benoetigt wird.", "Sie speichert Energie."], ans: 2 },
+  { lf: 6, text: "Warum muss beim Batteriewechsel bei modernen Fahrzeugen die neue Batterie am Steuergeraet angelernt werden?", opts: ["Damit das Batterie-Energiemanagement (BEM) den Ladezustand und die Alterung korrekt ueberwachen kann.", "Damit das Radio funktioniert.", "Damit der Motor startet.", "Das ist nicht noetig."], ans: 0 },
+  { lf: 6, text: "Was ist ein Permanentmagnet-Starter und welchen Vorteil hat er gegenueber einem konventionellen Starter?", opts: ["Er funktioniert ohne Strom.", "Er verwendet Permanentmagnete statt Feldwicklungen - kompakter, leichter und weniger stoeranfaellig.", "Er dreht langsamer.", "Er braucht mehr Strom."], ans: 1 },
+  { lf: 6, text: "Welche Folge hat ein defekter Spannungsregler, wenn er die Spannung nicht mehr begrenzt?", opts: ["Die Batterie wird nicht geladen.", "Der Motor geht aus.", "Die Scheinwerfer werden dunkler.", "Die Ladespannung steigt zu hoch (Ueberladung) - Batteriegasung, Wasserverlust, moegliche Zerstoerung von Verbrauchern und Steuergeraeten."], ans: 3 },
+  { lf: 6, text: "Was versteht man unter einer intelligenten Batterie (IBS)?", opts: ["Eine Batterie mit WLAN.", "Eine Batterie, die sich selbst laedt.", "Eine Batterie mit integriertem Sensor, der Spannung, Strom und Temperatur misst und diese Daten an das Steuergeraet sendet.", "Eine Batterie ohne Saeure."], ans: 2 },
+  { lf: 6, text: "Welche Klemmenbezeichnung hat der Massenanschluss im Kfz-Bordnetz?", opts: ["Klemme 30.", "Klemme 31.", "Klemme 15.", "Klemme 50."], ans: 1 },
+  { lf: 6, text: "Was ist beim Fremdstarten (Starthilfe) die korrekte Reihenfolge zum Anklemmen?", opts: ["1. Pluskabel an Pluspol Spender, 2. Pluskabel an Pluspol Empfaenger, 3. Minuskabel an Minuspol Spender, 4. Minuskabel an Massepunkt (Motorblock) Empfaenger.", "Minus an Minus, Plus an Plus, egal an welchem Fahrzeug.", "Erst beide Minuspole verbinden.", "Die Reihenfolge spielt keine Rolle."], ans: 0 },
+  { lf: 6, text: "Warum darf ein Generator niemals ohne angeschlossene Batterie betrieben werden?", opts: ["Weil er dann keinen Strom erzeugt.", "Weil ohne den Puffereffekt der Batterie gefaehrliche Spannungsspitzen entstehen koennen, die Steuergeraete und Verbraucher zerstoeren.", "Weil der Riemen reisst.", "Das ist kein Problem."], ans: 1 },
+  { lf: 6, text: "Was ist die Funktion eines DC/DC-Wandlers in Fahrzeugen mit Zwei-Batterie-Bordnetz (z. B. Mild-Hybrid)?", opts: ["Er wandelt Wechselstrom in Gleichstrom.", "Er laedt nur die Starterbatterie.", "Er wandelt die Spannung zwischen dem 48-V-Netz und dem 12-V-Bordnetz und ermoeglicht den Energieaustausch.", "Er steuert den Anlasser."], ans: 2 }
 ];
 
 const LF_NAMES = {1: "LF 1", 2: "LF 2", 3: "LF 3", 4: "LF 4", 5: "LF 5", 6: "LF 6"};
@@ -5116,14 +4953,15 @@ function saveAsHTML() {
 
   const newHtml = fullHtml.slice(0, startIdx) + buildQuestionsJS() + fullHtml.slice(endIdx);
 
-  // Trigger download – data: URI für iOS Safari Kompatibilität
-  const encoded = 'data:text/html;charset=utf-8,' + encodeURIComponent(newHtml);
+  // Trigger download
+  const blob = new Blob([newHtml], { type: 'text/html;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
-  a.href = encoded;
+  a.href = url;
   a.download = 'kfz_quiz_admin.html';
   document.body.appendChild(a);
   a.click();
-  setTimeout(() => a.remove(), 1000);
+  setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 1000);
 
   _hasUnsavedChanges = false;
   const b = document.getElementById('unsaved-banner');
@@ -5677,6 +5515,31 @@ document.getElementById('btn-import-submit').addEventListener('click', () => {
 
 // Init
 init();
+
+(function(){
+  var dbg = document.getElementById('ios-debug');
+  if(dbg){
+    dbg.style.background='#1e8a4a';
+    dbg.textContent='Quiz geladen! (Tippen zum Ausblenden)';
+    dbg.onclick=function(){dbg.style.display='none';};
+    setTimeout(function(){dbg.style.display='none';},4000);
+  }
+})();
+} catch(err) {
+  var dbg = document.getElementById('ios-debug');
+  if(dbg){
+    dbg.style.background='#c0392b';
+    dbg.style.fontSize='11px';
+    dbg.style.textAlign='left';
+    dbg.style.maxHeight='50vh';
+    dbg.style.overflow='auto';
+    dbg.innerHTML='<b>JS-Fehler:</b> '+err.message+'<br><b>Stack:</b> '+(err.stack||'').replace(/\n/g,'<br>');
+  }
+}
+window.onerror=function(msg,url,line){
+  var dbg=document.getElementById('ios-debug');
+  if(dbg){dbg.style.display='block';dbg.style.background='#c0392b';dbg.innerHTML='<b>Fehler:</b> '+msg+' (Zeile '+line+')';}
+};
 </script>
 
 
